@@ -1,0 +1,35 @@
+/* CUNHA SOLUÇÕES JURÍDICAS — Utilitários Responsivos */
+
+/* ---- Display ---- */
+@media (max-width: 576px)  { .hide-xs { display: none !important; } }
+@media (max-width: 768px)  { .hide-sm { display: none !important; } }
+@media (max-width: 992px)  { .hide-md { display: none !important; } }
+@media (min-width: 993px)  { .hide-lg { display: none !important; } }
+
+.show-xs { display: none !important; }
+@media (max-width: 576px) { .show-xs { display: block !important; } }
+
+/* ---- Texto responsivo ---- */
+@media (max-width: 576px) {
+    .text-center-xs { text-align: center !important; }
+    .text-left-xs   { text-align: left   !important; }
+}
+
+/* ---- Flex responsivo ---- */
+@media (max-width: 576px) {
+    .flex-column-xs { flex-direction: column !important; }
+}
+
+/* ---- Grid helpers ---- */
+.grid-1 { display: grid; gap: var(--spacing-md); grid-template-columns: 1fr; }
+.grid-2 { display: grid; gap: var(--spacing-md); grid-template-columns: repeat(2, 1fr); }
+.grid-3 { display: grid; gap: var(--spacing-md); grid-template-columns: repeat(3, 1fr); }
+.grid-4 { display: grid; gap: var(--spacing-md); grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 992px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 576px) {
+    .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}

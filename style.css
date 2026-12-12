@@ -1,0 +1,266 @@
+/*
+ * CUNHA SOLUÇÕES JURÍDICAS — CSS Principal
+ * Ponto de entrada único. Todas as páginas carregam APENAS este arquivo.
+ * As variáveis estão em colors.css (importado primeiro).
+ */
+
+@import url('colors.css');
+@import url('components/header/header_styles.css');
+@import url('components/footer/footer_styles.css');
+@import url('components/banner/banner.css');
+@import url('components/cards/cards.css');
+@import url('components/metodologia/metodologia.css');
+@import url('components/cta/cta.css');
+@import url('components/whatsapp/whatsapp.css');
+@import url('utilities/responsiveness.css');
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--light-color);
+    padding-top: var(--header-height); /* compensa o header fixo */
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* ============================================================
+   TIPOGRAFIA
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+    color: var(--dark-color);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+p  { margin-bottom: var(--spacing-md); }
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: var(--transition-base);
+}
+
+a:hover { color: var(--link-hover); }
+
+ul, ol {
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-lg);
+}
+
+li { margin-bottom: var(--spacing-xs); }
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family-base);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-base);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-base);
+    border: none;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+}
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+}
+.btn-secondary:hover {
+    background-color: var(--secondary-dark);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ============================================================
+   SEÇÕES
+   ============================================================ */
+.section    { padding: var(--spacing-xl) 0; }
+.section-sm { padding: var(--spacing-lg) 0; }
+.section-lg { padding: calc(var(--spacing-xl) * 2) 0; }
+
+/* ============================================================
+   PÁGINAS DE ÁREA (solucoes/, areas/)
+   ============================================================ */
+.pagina-area {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--white);
+}
+
+.pagina-area .container { max-width: 900px; }
+
+.pagina-area h1 {
+    font-size: 2.25rem;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.conteudo-area h2 {
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+    margin: var(--spacing-lg) 0 var(--spacing-sm);
+}
+
+.conteudo-area ul {
+    padding-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.conteudo-area ul li {
+    margin-bottom: 0.4rem;
+    color: var(--gray-dark);
+}
+
+.cta-area {
+    background-color: var(--light-color);
+    border-left: 4px solid var(--primary-color);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    margin-top: var(--spacing-xl);
+}
+
+.cta-area h2 { margin-top: 0; }
+
+/* ============================================================
+   UTILITÁRIOS DE ESPAÇAMENTO
+   ============================================================ */
+.mt-1 { margin-top: var(--spacing-xs) !important; }
+.mt-2 { margin-top: var(--spacing-sm) !important; }
+.mt-3 { margin-top: var(--spacing-md) !important; }
+.mt-4 { margin-top: var(--spacing-lg) !important; }
+.mt-5 { margin-top: var(--spacing-xl) !important; }
+
+.mb-1 { margin-bottom: var(--spacing-xs) !important; }
+.mb-2 { margin-bottom: var(--spacing-sm) !important; }
+.mb-3 { margin-bottom: var(--spacing-md) !important; }
+.mb-4 { margin-bottom: var(--spacing-lg) !important; }
+.mb-5 { margin-bottom: var(--spacing-xl) !important; }
+
+.pt-3 { padding-top: var(--spacing-md)  !important; }
+.pt-4 { padding-top: var(--spacing-lg)  !important; }
+.pt-5 { padding-top: var(--spacing-xl)  !important; }
+
+.pb-3 { padding-bottom: var(--spacing-md) !important; }
+.pb-4 { padding-bottom: var(--spacing-lg) !important; }
+.pb-5 { padding-bottom: var(--spacing-xl) !important; }
+
+/* ============================================================
+   UTILITÁRIOS DE TEXTO
+   ============================================================ */
+.text-center    { text-align: center    !important; }
+.text-left      { text-align: left      !important; }
+.text-right     { text-align: right     !important; }
+.text-bold      { font-weight: var(--font-weight-bold)   !important; }
+.text-normal    { font-weight: var(--font-weight-normal) !important; }
+.text-uppercase { text-transform: uppercase !important; }
+.text-capitalize{ text-transform: capitalize !important; }
+
+/* ============================================================
+   UTILITÁRIOS DE DIMENSÃO
+   ============================================================ */
+.w-100  { width: 100% !important; }
+.w-75   { width: 75%  !important; }
+.w-50   { width: 50%  !important; }
+.h-100  { height: 100% !important; }
+
+/* ============================================================
+   ACESSIBILIDADE
+   ============================================================ */
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================================
+   RESPONSIVIDADE BASE
+   ============================================================ */
+@media (max-width: 992px) {
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+    .section    { padding: var(--spacing-lg) 0; }
+    .section-lg { padding: var(--spacing-xl) 0; }
+}
+
+@media (max-width: 576px) {
+    :root { --header-height: 70px; }
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    .container { padding: 0 var(--spacing-md); }
+    .section    { padding: var(--spacing-md) 0; }
+    .section-lg { padding: var(--spacing-lg) 0; }
+}
