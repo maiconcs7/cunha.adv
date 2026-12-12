@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calcule seu financiamento e planeje seu futuro com nossa calculadora especializada.">
+    <meta name="keywords" content="calculadora juros abusivos, financiamento, revisão de juros, refianciamento de juros, Cunha Soluções Jurídicas">
+    <title>Calculadora de Juros Abusivos - Cunha Soluções Jurídicas</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+     <!-- CSS Principal com Importações Modulares -->
+    <link rel="stylesheet" href="/cunha.adv/css/style.css">
+    <link rel="stylesheet" href="/cunha.adv/css/ferramentas.css">
+    <link rel="stylesheet" href="/cunha.adv/css/calculadora.css">
+    <link rel="stylesheet" href="/cunha.adv/css/utilities/responsiveness.css"> 
+    <!-- Scripts -->
+    <script src="/cunha.adv/js/script.js" defer></script>
+    <script src="/cunha.adv/js/loadComponents.js" defer></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+    <main class="pagina-area">
+        <div class="tools-container">
+            <h1 class="page-title">Calculadora de Juros Abusivos</h1>
+            
+            <p class="page-description">Explore nossas ferramentas online desenvolvidas para auxiliar você em questões jurídicas e de planejamento.</p>
+        </div>
+    <div class="calculator-container">
+        <h1></h1>
+        
+        <div class="form-section-rd">
+            <div class="form-grid-rd">
+                <div class="form-group-rd">
+                    <label for="valorFinanciado">Valor Financiado (R$)</label>
+                    <input type="number" id="valorFinanciado" placeholder="Ex: 10.000" min="0" step="0.01">
+                </div>
+                
+                <div class="form-group-rd">
+                    <label for="valorParcela">Valor da Parcela (R$)</label>
+                    <input type="number" id="valorParcela" placeholder="Ex: 500" min="0" step="0.01">
+                </div>
+                
+                <div class="form-group-rd">
+                    <label for="numeroParcelas">Número de Parcelas</label>
+                    <input type="number" id="numeroParcelas" placeholder="Ex: 24" min="1">
+                </div>
+                
+              <div class="form-group-rd">
+                      <label for="taxaMercado">Taxa Média de Mercado (% ao mês)</label>
+                        <input type="number" 
+                               id="taxaMercado" 
+                               placeholder="Ex: 2.5" 
+                               step="0.01" 
+                               min="0"
+                               inputmode="decimal"
+                               onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode === 46">
+                            <small class="aviso-resultado-rd">Digite apenas números (ex: 2.5 para 2.5%)</small>
+                    <small class="aviso-resultado-rd">Consulte as taxas médias no site do Banco Central</small>
+                </div>
+            </div>
+        </div>
+
+       <div class="form-actions-rd">
+    <button type="button" id="limparBtn" class="button-secondary-rd">
+        <i class="fas fa-eraser"></i> Limpar Campos
+    </button>
+    <button id="calcularBtn" class="cta-button">Calcular Juros</button>
+</div>
+        
+        <div id="resultado" class="resultado-rescisao-rd" style="display: none;">
+            <h3>Resultado da Análise</h3>
+            
+            <div class="result-item">
+                <span>Total a Pagar:</span>
+                <span class="result-value" id="totalPagar">R$ 0,00</span>
+            </div>
+            
+            <div class="result-item">
+                <span>Juros Totais:</span>
+                <span class="result-value" id="jurosTotais">R$ 0,00</span>
+            </div>
+            
+            <div class="result-item">
+                <span>Taxa Mensal:</span>
+                <span class="result-value" id="taxaMensal">0%</span>
+            </div>
+            
+            <div class="result-item">
+                <span>Taxa Anual:</span>
+                <span class="result-value" id="taxaAnual">0%</span>
+            </div>
+            
+            <div class="result-item">
+                <span>Situação:</span>
+                <span class="result-value" id="situacao">-</span>
+            </div>
+            
+            <button id="especialistaBtn" class="button-secondary-rd" style="display: none;">
+                <i class="fab fa-whatsapp"></i> Fale com especialista
+            </button>
+        </div>
+    </div>
+        
+         <!-- Container com instruções mantendo classes existentes -->
+ <section class="metodologia-section">
+    <div class="calculator-container" style="margin-top: 2rem;">
+        <div class="metodologia-section">
+            <h2 class="page-title">Como Consultar as Taxas de Juros no BACEN</h2>
+            <p>Com o intuito de ajudar aos que buscam os dados de juros, segue o passo a passo para acesso deles:</p>
+            
+            <ol>
+                <li>Acesse o site do BACEN diretamente no SGS (Sistema Gerenciador de Séries Temporais), o qual armazena todas essas informações, através do link: <a href="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" target="_blank" rel="noopener noreferrer">https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries</a></li>
+                
+                <li>Após entrar no link acima, clique em "Indicadores de crédito".</li>
+                
+                <li>Na próxima tela, clique no sinal de "+" ao lado de "Taxas de juros". Aparecerão duas opções:
+                    <ul>
+                        <li>"Taxas de juros – % a.a." → Taxas de juros ao ano</li>
+                        <li>"Taxas de juros – % a.m." → Taxas de juros ao mês</li>
+                    </ul>
+                </li>
+                
+                <li>Clique no sinal de "+" ao lado da taxa que você gostaria de visualizar, ao ano ou ao mês. Após clique na opção "Taxas de juros com recursos livres", que contém as taxas de juros mais buscadas, como de arrendamento mercantil, aquisição de veículo, empréstimo consignado, crédito pessoal, dentre outras.</li>
+                
+                <li>Marque a caixa de seleção à esquerda das taxas de juros que gostaria de saber as médias. Após, clique no rodapé da página no botão "Consultar séries".</li>
+                
+                <li>Na tela seguinte selecione o período que gostaria de verificar as taxas e clique no botão "Visualizar valores". Se gostaria de verificar as taxas de todo o período disponibilizado pelo BACEN, clique diretamente no botão "Visualizar valores".</li>
+                
+                <li>Para imprimir a página em PDF, clique no botão de impressora no canto inferior direito da página, ao lado das setas. Para imprimir em Excel (CSV), clique na parte superior direita da página em "Arquivo CSV", ao lado do símbolo do disquete.</li>
+                
+                <li>PRONTO! Você encontrou e pode salvar o informativo com os valores oficiais do BACEN.</li>
+            </ol>
+            
+            <div class="note-box">
+                <p><strong>Observação:</strong> É possível visualizar e/ou imprimir diversas taxas no mesmo arquivo, inclusive anuais e mensais, é só voltar no passo 3 e repetir o passo 4 e 5. No momento da impressão em PDF é possível imprimir uma página por vez. Caso retorne mais de uma página de resultados, deverá imprimir uma de cada vez.</p>
+                
+                <p>Espero ter ajudado a quem busca essas informações. Ficou alguma dúvida? Clique em <strong>"Fale com um especialista"</strong> para te auxiliar!</p>
+            </div>
+
+            <p class="disclaimer"><em>Disclaimer: As informações aqui apresentadas são de caráter informativo e não substituem uma consulta jurídica especializada. Os resultados podem variar de acordo com cada caso.</em></p>
+          </div>
+    </div>
+ </section>   
+        <!-- Modal para juros abusivos -->
+       <div id="modalAbusivo" class="resultado-rescisao-rd" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 500px; z-index: 1000;">
+        <div class="form-section-rd">
+            <h2>Atenção: Juros Abusivos Detectados!</h2>
+                <p>Nossa análise identificou que os juros deste financiamento podem ser considerados abusivos pela legislação brasileira.</p>
+                <p>Você pode ter direito a revisão do contrato e até restituição dos valores pagos a mais.</p>
+                
+                <div class="modal-actions">
+                    <a id="modalWhatsappBtn" href="https://api.whatsapp.com/send/?phone=5551995249234&text=Ol%C3%A1%21+Gostaria+de+falar+com+um+especialista+sobre+juros+abusivos.&type=phone_number&app_absent=0" 
+                       class="modal-btn modal-whatsapp" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> Falar com advogado
+                    </a>
+                    
+                    <button id="fecharModal" class="modal-btn modal-close">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+       </div>
+
+            <!-- Seção de Aviso Legal -->
+            <div class="legal-disclaimer">
+                <h2>Sobre Nossas Ferramentas</h2>
+                <p>As ferramentas disponibilizadas são desenvolvidas para auxiliar em cálculos e análises preliminares. Os resultados obtidos são estimativas e não substituem uma análise jurídica completa.</p>
+                <p>Para casos específicos, recomendamos sempre a consulta com um de nossos especialistas.</p>
+            </div>
+
+            <!-- CTA de Contato -->
+            <div class="contact-promo">
+                <p>Precisa de assistência especializada? 
+                    <a href="/cunha.adv/contato.html" class="tool-link">
+                        Fale conosco
+                        <i class="fas fa-comments"></i>
+                    </a>
+                </p>
+            </div>
+      
+    </div>
+</main>
+
+    <div id="footer-placeholder"></div>
+    
+    <script src="../js/script.js"></script>
+    <script src="/cunha.adv/js/loadComponents.js" defer></script>
+    <script src="/cunha.adv/js/Calculadora-Juros-Abusivos.js" defer></script>
+</body>
+</html>
