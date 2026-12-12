@@ -1,0 +1,166 @@
+/**
+ * CUNHA SOLUÇÕES JURÍDICAS — Script Principal
+ * Substitui: header.js, footer.js, script.js, hamburger.js, loadComponents.js
+ *
+ * Uso em todas as páginas:
+ *   <script src="/cunha.adv/js/main.js" defer></script>
+ */
+
+/* ============================================================
+   CARREGAMENTO DE COMPONENTES (header + footer)
+   ============================================================ */
+function loadComponent(targetId, path) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+
+    fetch(path)
+        .then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.text();
+        })
+        .then(html => {
+            el.innerHTML = html;
+
+            /* Re-executar scripts embutidos no componente */
+            el.querySelectorAll('script').forEach(s => {
+                const ns = document.createElement('script');
+                [...s.attributes].forEach(a => ns.setAttribute(a.name, a.value));
+                ns.textContent = s.textContent;
+                s.replaceWith(ns);
+            });
+
+            document.dispatchEvent(new CustomEvent('componentLoaded', {
+                detail: { id: targetId, path }
+            }));
+        })
+        .catch(err => {
+            console.warn(`Componente não carregado (${path}):`, err);
+        });
+}
+
+/* ============================================================
+   HEADER: scroll-shadow + link ativo
+   ============================================================ */
+function initHeader() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+
+    /* Scroll shadow */
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('header-scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* Link ativo */
+    const path = window.location.pathname;
+    document.querySelectorAll('.nav-link[data-page-name]').forEach(link => {
+        const page = link.getAttribute('data-page-name');
+        if (page && path.includes(page)) link.classList.add('active');
+    });
+}
+
+/* ============================================================
+   HAMBURGER
+   ============================================================ */
+function initHamburger() {
+    const toggle  = document.querySelector('.menu-toggle');
+    const navList = document.querySelector('.nav-list');
+    const overlay = document.querySelector('.nav-overlay');
+    if (!toggle || !navList) return;
+
+    function close() {
+        toggle.setAttribute('aria-expanded', 'false');
+        navList.classList.remove('active');
+        overlay && overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function open() {
+        toggle.setAttribute('aria-expanded', 'true');
+        navList.classList.add('active');
+        overlay && overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    toggle.addEventListener('click', () => {
+        toggle.getAttribute('aria-expanded') === 'true' ? close() : open();
+    });
+
+    overlay && overlay.addEventListener('click', close);
+    navList.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', close));
+
+    /* Fechar com ESC */
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') close();
+    });
+}
+
+/* ============================================================
+   FOOTER: ano dinâmico
+   ============================================================ */
+function initFooter() {
+    const yr = document.getElementById('current-year');
+    if (yr) yr.textContent = new Date().getFullYear();
+}
+
+/* ============================================================
+   WHATSAPP FLUTUANTE: aparece após 300px de scroll
+   ============================================================ */
+function initWhatsApp() {
+    const btn = document.querySelector('.whatsapp-float');
+    if (!btn) return;
+
+    /* Começa invisível */
+    btn.style.opacity = '0';
+    btn.style.pointerEvents = 'none';
+    btn.style.transition = 'opacity 0.3s ease';
+
+    window.addEventListener('scroll', () => {
+        const show = window.scrollY > 300;
+        btn.style.opacity       = show ? '1' : '0';
+        btn.style.pointerEvents = show ? 'auto' : 'none';
+    }, { passive: true });
+}
+
+/* ============================================================
+   SCROLL SUAVE PARA ÂNCORAS
+   ============================================================ */
+function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const id = a.getAttribute('href');
+            if (id === '#') return;
+            const target = document.querySelector(id);
+            if (!target) return;
+            e.preventDefault();
+            window.scrollTo({
+                top: target.getBoundingClientRect().top + window.scrollY
+                     - (parseInt(getComputedStyle(document.documentElement)
+                        .getPropertyValue('--header-height')) || 80),
+                behavior: 'smooth'
+            });
+        });
+    });
+}
+
+/* ============================================================
+   INICIALIZAÇÃO
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+    /* Carregar header e footer nos placeholders */
+    loadComponent('header-placeholder', '/cunha.adv/includes/header.html');
+    loadComponent('footer-placeholder', '/cunha.adv/includes/footer.html');
+
+    /* Quando o header carregar, inicializar comportamentos */
+    document.addEventListener('componentLoaded', e => {
+        if (e.detail.id === 'header-placeholder') {
+            initHeader();
+            initHamburger();
+        }
+        if (e.detail.id === 'footer-placeholder') {
+            initFooter();
+        }
+    });
+
+    initWhatsApp();
+    initSmoothScroll();
+});

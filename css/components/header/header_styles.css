@@ -1,176 +1,176 @@
-/* 
- * Estilos do Cabeçalho Simples
- * Site Cunha Advocacia
+/*
+ * CUNHA SOLUÇÕES JURÍDICAS — Header
+ * Header fixo com scroll-shadow e menu mobile.
+ * O arquivo hamburger.css foi removido — tudo está aqui.
  */
 
-/* Estrutura principal do cabeçalho */
+/* ---- Estrutura ---- */
 .site-header {
-    background-color: var(--header-bg, #f8f9fa);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
+    top: 0; left: 0;
     width: 100%;
-    transition: all 0.3s ease;
+    z-index: 1000;
+    background-color: var(--header-bg);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .header-container {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 2rem;
-    max-width: 1200px;
+    justify-content: space-between;
+    max-width: 1280px;
     margin: 0 auto;
+    padding: 0 2rem;
+    height: var(--header-height);
 }
 
-/* Logotipo - Ajustado conforme referência visual */
+/* ---- Logo ---- */
 .logo-container {
     display: flex;
     align-items: center;
-    flex: 0 0 auto;
-    position: relative;
-    margin-left: -2rem; /* Margem negativa para alinhar com a borda */
-    background-color: #e9e9e9; /* Fundo cinza claro como na referência */
-    padding: 0.5rem 2rem 0.5rem 2rem;
-    clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%); /* Forma trapezoidal */
-    height: 80px;
+    flex-shrink: 0;
 }
 
 .logo-link {
-    display: inline-block;
-    text-decoration: none;
-    position: relative;
-    z-index: 2;
+    display: block;
+    line-height: 0;
 }
 
 .logo-transition {
-    height: 60px;
+    height: 56px;
     width: auto;
-    transition: transform 0.3s ease;
-    margin-top: 0.25rem;
+    transition: var(--transition-base);
 }
 
 .logo-link:hover .logo-transition {
-    transform: scale(1.05);
+    opacity: 0.85;
+    transform: scale(1.03);
 }
 
-/* Navegação principal */
+/* ---- Nav ---- */
 .main-nav {
     display: flex;
     align-items: center;
-    flex: 1 1 auto;
+    flex: 1;
     justify-content: center;
-    margin-left: 2rem; /* Espaço após o logo */
+    margin: 0 1.5rem;
 }
 
 .nav-list {
     display: flex;
+    align-items: center;
     list-style: none;
-    margin: 0;
-    padding: 0;
+    margin: 0; padding: 0;
+    gap: 0.25rem;
 }
 
-.nav-item {
-    margin: 0 0.75rem;
-    position: relative;
-}
+.nav-item { position: relative; }
 
 .nav-link {
-    color: var(--dark-color, #333);
-    text-decoration: none;
-    font-weight: 500;
-    padding: 0.5rem 0.75rem;
     display: flex;
     align-items: center;
-    transition: all 0.3s ease;
-    position: relative;
+    padding: 0.5rem 0.85rem;
+    color: var(--dark-color);
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: var(--transition-base);
+    border-radius: var(--border-radius);
 }
 
-.nav-link:hover {
-    color: var(--primary-color, #2e7d32);
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+    background-color: rgba(42,131,107,0.07);
 }
 
+/* Sublinhado animado */
 .link-text {
     position: relative;
 }
 
-.nav-link[data-page-name].active .link-text::after,
-.nav-link:hover .link-text::after {
+.link-text::after {
     content: '';
     position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: var(--primary-color, #2e7d32);
-    transform: scaleX(1);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-}
-
-.nav-link:not(:hover) .link-text::after {
+    bottom: -3px; left: 0;
+    width: 100%; height: 2px;
+    background-color: var(--primary-color);
     transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
 }
 
-/* Overlay para navegação mobile */
+.nav-link:hover .link-text::after,
+.nav-link.active .link-text::after {
+    transform: scaleX(1);
+}
+
+/* ---- Overlay mobile ---- */
 .nav-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    inset: 0;
+    background: rgba(0,0,0,0.5);
     z-index: 998;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+    transition: var(--transition-base);
 }
 
-/* CTA no cabeçalho */
+.nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ---- CTA header ---- */
 .header-actions {
     display: flex;
     align-items: center;
-    flex: 0 0 auto;
+    flex-shrink: 0;
+    gap: 0.5rem;
 }
 
 .cta-button-header {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    background-color: var(--primary-color, #2e7d32);
+    gap: 0.4rem;
+    background-color: var(--primary-color);
     color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-sm);
 }
 
 .cta-button-header:hover {
-    background-color: var(--primary-dark, #1b5e20);
+    background-color: var(--primary-dark);
+    color: white;
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow);
 }
 
-.cta-icon {
-    margin-right: 0.5rem;
+/* ---- Scroll effect ---- */
+.header-scrolled {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.13);
 }
 
-.cta-text {
-    font-size: 0.9rem;
+.header-scrolled .logo-transition {
+    height: 46px;
 }
 
-/* Menu toggle para mobile */
+/* ---- Hamburger ---- */
 .menu-toggle {
     display: none;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0.5rem;
-    margin-left: 1rem;
-    z-index: 1000;
+    padding: 8px;
+    z-index: 1001;
+    flex-shrink: 0;
 }
 
 .hamburger-icon {
@@ -178,145 +178,88 @@
     position: relative;
     width: 24px;
     height: 2px;
-    background-color: var(--dark-color, #333);
-    transition: all 0.3s ease;
+    background-color: var(--dark-color);
+    transition: var(--transition-base);
 }
 
 .hamburger-icon::before,
 .hamburger-icon::after {
     content: '';
     position: absolute;
-    width: 24px;
-    height: 2px;
-    background-color: var(--dark-color, #333);
-    transition: all 0.3s ease;
+    left: 0;
+    width: 24px; height: 2px;
+    background-color: var(--dark-color);
+    transition: var(--transition-base);
 }
 
-.hamburger-icon::before {
-    top: -8px;
-}
+.hamburger-icon::before { top: -8px; }
+.hamburger-icon::after  { bottom: -8px; }
 
-.hamburger-icon::after {
-    bottom: -8px;
-}
+/* Estado aberto (X) */
+.menu-toggle[aria-expanded="true"] .hamburger-icon              { background-color: transparent; }
+.menu-toggle[aria-expanded="true"] .hamburger-icon::before      { transform: rotate(45deg);  top: 0; }
+.menu-toggle[aria-expanded="true"] .hamburger-icon::after       { transform: rotate(-45deg); bottom: 0; }
 
-.menu-toggle[aria-expanded="true"] .hamburger-icon {
-    background-color: transparent;
-}
-
-.menu-toggle[aria-expanded="true"] .hamburger-icon::before {
-    transform: rotate(45deg);
-    top: 0;
-}
-
-.menu-toggle[aria-expanded="true"] .hamburger-icon::after {
-    transform: rotate(-45deg);
-    bottom: 0;
-}
-
-/* Classe para cabeçalho com scroll */
-.header-scrolled {
-    padding: 0.25rem 0;
-}
-
-.header-scrolled .logo-transition {
-    height: 50px;
-}
-
-/* Responsividade */
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
 @media (max-width: 991px) {
-    .menu-toggle {
-        display: block;
+    .menu-toggle { display: block; }
+
+    .main-nav {
+        margin: 0;
+        justify-content: flex-end;
     }
-    
+
     .nav-list {
         position: fixed;
-        top: 0;
-        right: -300px;
-        width: 300px;
+        top: 0; right: -300px;
+        width: 280px;
         height: 100vh;
-        background-color: white;
         flex-direction: column;
-        padding: 80px 1.5rem 1.5rem;
+        align-items: flex-start;
+        background-color: white;
+        padding: calc(var(--header-height) + 1rem) 1.5rem 2rem;
         z-index: 999;
-        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        box-shadow: -2px 0 15px rgba(0,0,0,0.1);
         transition: right 0.3s ease;
         overflow-y: auto;
+        gap: 0;
     }
-    
-    .nav-list.active {
-        right: 0;
-    }
-    
-    .nav-overlay.active {
-        opacity: 1;
-        visibility: visible;
-    }
-    
-    .nav-item {
-        margin: 0.5rem 0;
-        width: 100%;
-    }
-    
+
+    .nav-list.active { right: 0; }
+
+    .nav-item { width: 100%; }
+
     .nav-link {
-        padding: 0.5rem 0;
         width: 100%;
-        justify-content: flex-start;
+        padding: 0.85rem 0.5rem;
+        border-radius: 0;
+        border-bottom: 1px solid var(--gray-light);
+        font-size: 1rem;
     }
-    
-    .header-actions {
-        margin-left: auto;
+
+    .nav-link:hover,
+    .nav-link.active {
+        background-color: transparent;
+        padding-left: 0.875rem;
     }
 }
 
 @media (max-width: 768px) {
-    .header-container {
-        padding: 0.5rem 1rem;
-    }
-    
-    .logo-container {
-        margin-left: -1rem;
-        padding: 0.5rem 1.5rem 0.5rem 1rem;
-        height: 70px;
-    }
-    
-    .logo-transition {
-        height: 50px;
-    }
-    
-    .cta-text {
-        display: none;
-    }
-    
+    .header-container { padding: 0 1rem; }
+    .logo-transition  { height: 46px; }
+
+    .cta-text         { display: none; }
     .cta-button-header {
-        width: 40px;
-        height: 40px;
+        width: 40px; height: 40px;
         padding: 0;
         justify-content: center;
         border-radius: 50%;
     }
-    
-    .cta-icon {
-        margin-right: 0;
-    }
-    
-    .main-nav {
-        margin-left: 1rem;
-    }
 }
 
 @media (max-width: 576px) {
-    .logo-container {
-        margin-left: -0.75rem;
-        padding: 0.5rem 1rem 0.5rem 0.75rem;
-        height: 60px;
-    }
-    
-    .logo-transition {
-        height: 40px;
-    }
-    
-    .header-container {
-        padding: 0.5rem 0.75rem;
-    }
+    .header-container { padding: 0 0.75rem; }
+    .logo-transition  { height: 38px; }
 }

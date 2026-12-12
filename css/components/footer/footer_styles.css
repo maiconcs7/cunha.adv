@@ -1,24 +1,12 @@
-/* 
- * Estilos do Rodapé Premium
- * Site Cunha Advocacia
+/*
+ * CUNHA SOLUÇÕES JURÍDICAS — Footer
  */
 
-/* VARIÁVEIS DE CORES */
-:root {
-    --footer-bg: #1a2a3a;
-    --footer-text: #e0e0e0;
-    --footer-accent: #2a836b;
-    --footer-border: rgba(255,255,255,0.1);
-    --footer-hover: #ffffff;
-}
-
-/* ESTRUTURA PRINCIPAL */
 .premium-footer {
     background-color: var(--footer-bg);
     color: var(--footer-text);
-    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-family-base);
     padding: 4rem 0 0;
-    position: relative;
     line-height: 1.6;
 }
 
@@ -30,8 +18,8 @@
 
 .footer-top {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 3rem;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 2.5rem;
     padding-bottom: 3rem;
     border-bottom: 1px solid var(--footer-border);
 }
@@ -41,303 +29,198 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 2rem 0;
-    font-size: 0.9rem;
+    padding: 1.5rem 0;
+    font-size: 0.85rem;
+    gap: 0.75rem;
 }
 
-/* ESTILOS DAS COLUNAS */
-.footer-brand {
-    display: flex;
-    flex-direction: column;
-}
+/* ---- Coluna brand ---- */
+.footer-brand { display: flex; flex-direction: column; }
 
 .footer-logo-link {
     display: inline-block;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     transition: opacity 0.3s;
 }
-
-.footer-logo-link:hover {
-    opacity: 0.9;
-}
+.footer-logo-link:hover { opacity: 0.85; }
 
 .footer-logo {
-    height: 50px;
+    height: 48px;
     width: auto;
     filter: brightness(0) invert(1);
 }
 
 .footer-mission {
-    margin-bottom: 2rem;
     font-style: italic;
-    opacity: 0.8;
+    opacity: 0.75;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
 }
 
+/* ---- Títulos ---- */
 .footer-title {
     color: white;
-    font-size: 1.2rem;
-    margin-bottom: 1.5rem;
-    position: relative;
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    margin-bottom: 1.25rem;
     padding-bottom: 0.5rem;
+    position: relative;
 }
-
 .footer-title::after {
     content: '';
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 50px;
-    height: 2px;
+    bottom: 0; left: 0;
+    width: 36px; height: 2px;
     background: var(--footer-accent);
 }
 
-/* LINKS DO RODAPÉ */
-.footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.footer-links li {
-    margin-bottom: 0.8rem;
-}
+/* ---- Links ---- */
+.footer-links { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin-bottom: 0.6rem; }
 
 .footer-link {
-    color: var(--footer-text);
-    text-decoration: none;
-    transition: all 0.3s;
     display: flex;
     align-items: center;
-    opacity: 0.8;
+    gap: 0.4rem;
+    color: var(--footer-text);
+    text-decoration: none;
+    opacity: 0.75;
+    font-size: 0.9rem;
+    transition: var(--transition-base);
 }
-
 .footer-link:hover {
     color: var(--footer-hover);
     opacity: 1;
-    transform: translateX(5px);
+    transform: translateX(4px);
 }
 
 .link-icon {
-    margin-right: 0.5rem;
-    font-size: 0.7rem;
+    font-size: 0.6rem;
     color: var(--footer-accent);
 }
 
-/* CONTATOS */
-.footer-contact {
-    margin-top: auto;
-}
+/* ---- Contatos ---- */
+.footer-contact { margin-top: 0.5rem; }
 
 .contact-item {
     display: flex;
     align-items: center;
-    margin-bottom: 1rem;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
 }
-
 .contact-icon {
-    margin-right: 1rem;
     color: var(--footer-accent);
-    width: 20px;
+    width: 16px;
+    flex-shrink: 0;
     text-align: center;
 }
-
 .contact-link {
     color: var(--footer-text);
     text-decoration: none;
     transition: color 0.3s;
 }
+.contact-link:hover { color: var(--footer-accent); }
 
-.contact-link:hover {
-    color: var(--footer-accent);
-}
-
-/* NEWSLETTER */
-.newsletter-box {
-    margin-bottom: 2rem;
-}
-
+/* ---- Newsletter ---- */
+.newsletter-box { margin-bottom: 1.5rem; }
 .newsletter-box p {
-    margin-bottom: 1rem;
-    opacity: 0.8;
-}
-
-.newsletter-form {
-    position: relative;
-}
-
-.input-group {
-    display: flex;
-}
-
-.newsletter-form input {
-    flex: 1;
-    padding: 0.8rem 1rem;
-    border: none;
-    border-radius: 4px 0 0 4px;
-    background: rgba(255,255,255,0.1);
-    color: white;
-}
-
-.newsletter-form input::placeholder {
-    color: rgba(255,255,255,0.6);
+    opacity: 0.75;
+    font-size: 0.875rem;
+    margin-bottom: 0.875rem;
 }
 
 .newsletter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     background: var(--footer-accent);
     color: white;
     border: none;
-    padding: 0 1.2rem;
-    border-radius: 0 4px 4px 0;
+    padding: 0.7rem 1.2rem;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: var(--transition-base);
 }
+.newsletter-btn:hover { background: var(--primary-dark); color: white; }
 
-.newsletter-btn:hover {
-    background: #1f6b56; /* Tom mais escuro de #2a836b */
-}
-
-.feedback-msg {
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
-    display: none;
-}
-
-/* REDES SOCIAIS */
-.social-media {
-    margin-top: 2rem;
-}
-
+/* ---- Redes sociais ---- */
+.social-media { margin-top: 1.25rem; }
 .social-title {
-    margin-bottom: 1rem;
-    font-size: 1rem;
+    font-size: 0.875rem;
+    color: white;
+    margin-bottom: 0.75rem;
 }
-
-.social-links {
-    display: flex;
-    gap: 1rem;
-}
+.social-links { display: flex; gap: 0.6rem; }
 
 .social-link {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 34px; height: 34px;
     background: rgba(255,255,255,0.1);
     border-radius: 50%;
     color: white;
-    transition: all 0.3s;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition-base);
 }
-
 .social-link:hover {
     background: var(--footer-accent);
+    color: white;
     transform: translateY(-3px);
 }
 
-/* WHATSAPP FLOAT */
-.whatsapp-float {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    background: #25D366;
-    color: white;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    box-shadow: 0 4px 12px rgba(139, 172, 157, 0.4);
-    z-index: 100;
-    transition: all 0.3s;
-    display: none;
-}
+/* ---- Bottom ---- */
+.copyright { color: rgba(255,255,255,0.55); }
 
-.whatsapp-float:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 16px rgba(139, 172, 157, 0.5);
-}
-
-/* LINKS JURÍDICOS */
 .legal-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
+    align-items: center;
 }
-
 .legal-link {
     color: var(--footer-text);
     text-decoration: none;
-    opacity: 0.7;
+    opacity: 0.65;
     font-size: 0.85rem;
     transition: opacity 0.3s;
 }
+.legal-link:hover { opacity: 1; text-decoration: underline; }
+.separator { opacity: 0.35; }
 
-.legal-link:hover {
-    opacity: 1;
-    text-decoration: underline;
-}
-
-.separator {
-    opacity: 0.5;
-}
-
-/* CRÉDITOS */
 .developer-credit {
-    margin-top: 1rem;
     width: 100%;
     text-align: center;
-    opacity: 0.6;
-    font-size: 0.8rem;
+    opacity: 0.45;
+    font-size: 0.78rem;
+    padding-bottom: 1rem;
 }
+.developer-credit a { color: var(--footer-text); }
+.developer-credit a:hover { text-decoration: underline; }
 
-.developer-credit a {
-    color: var(--footer-text);
-    text-decoration: none;
-}
-
-.developer-credit a:hover {
-    text-decoration: underline;
-}
-
-/* RESPONSIVIDADE */
-@media (max-width: 992px) {
-    .footer-top {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .footer-brand {
-        grid-column: span 2;
-    }
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width: 1024px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: span 2; }
 }
 
 @media (max-width: 768px) {
-    .footer-container {
-        padding: 0 1.5rem;
-    }
-    
+    .footer-container { padding: 0 1.25rem; }
     .footer-bottom {
         flex-direction: column;
         text-align: center;
-        gap: 1rem;
     }
-    
-    .legal-links {
-        justify-content: center;
-    }
-    
-    .whatsapp-float {
-        display: flex;
-    }
+    .legal-links { justify-content: center; }
 }
 
 @media (max-width: 576px) {
-    .footer-top {
-        grid-template-columns: 1fr;
-    }
-    
-    .footer-brand {
-        grid-column: span 1;
-    }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-brand { grid-column: span 1; }
 }
