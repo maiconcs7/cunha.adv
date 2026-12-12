@@ -1,0 +1,22 @@
+/* CUNHA SOLUÇÕES JURÍDICAS — Áreas de atuação e Entregas e soluções */
+.container-largo { max-width: 1100px !important; }
+.intro-area { font-size: var(--font-size-lg); color: var(--gray-color); margin-bottom: var(--spacing-xl); max-width: 720px; }
+.voltar { font-size: .9rem; margin-bottom: var(--spacing-sm); }
+.frente { margin-bottom: var(--spacing-xl); scroll-margin-top: calc(var(--header-height) + 1rem); }
+.frente h2 { border-bottom: 2px solid var(--primary-color); padding-bottom: .4rem; margin-bottom: .5rem; }
+.frente > p { color: var(--gray-color); margin-bottom: var(--spacing-md); }
+.areas-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--spacing-md); }
+.areas-grid li { margin: 0; }
+.areas-grid a { display: block; height: 100%; padding: var(--spacing-md); background: white; border: 1px solid var(--gray-light); border-left: 4px solid var(--primary-color); border-radius: var(--border-radius); color: var(--text-dark); }
+.areas-grid a:hover { border-color: var(--primary-color); box-shadow: var(--shadow-sm); }
+.areas-grid strong { display: block; color: var(--dark-color); margin-bottom: .25rem; }
+.areas-grid span { font-size: .9rem; color: var(--gray-color); }
+.servico { padding: var(--spacing-lg) 0; border-bottom: 1px solid var(--gray-light); }
+.servico h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+.como-atua { margin-top: var(--spacing-md); padding: var(--spacing-md); background: var(--light-color); border-radius: var(--border-radius-lg); }
+.como-atua-titulo { font-weight: var(--font-weight-bold); color: var(--primary-dark); margin-bottom: var(--spacing-sm); }
+.como-atua-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg); }
+.como-atua h4 { font-size: .95rem; margin-bottom: .25rem; }
+.como-atua-cols p { font-size: .92rem; margin: 0; }
+.nota-info { font-size: .85rem; color: var(--gray-color); margin-top: var(--spacing-lg); }
+@media (max-width: 640px) { .como-atua-cols { grid-template-columns: 1fr; gap: var(--spacing-md); } }

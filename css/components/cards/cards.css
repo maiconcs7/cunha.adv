@@ -83,6 +83,7 @@
 .card-secondary { border-top: 4px solid var(--secondary-color); }
 .card-info      { border-top: 4px solid var(--info-color); }
 .card-success   { border-top: 4px solid var(--success-color); }
+.card-warning  { border-top: 4px solid var(--warning-color); }
 
 @media (max-width: 576px) {
     .cards-section { padding: var(--spacing-lg) 0; }
