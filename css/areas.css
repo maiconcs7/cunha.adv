@@ -35,3 +35,23 @@ details p { margin: .5rem 0 0; }
 .cookie-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 1100; max-width: 640px; margin: 0 auto; display: flex; gap: 1rem; align-items: center; background: var(--dark-color); color: #fff; padding: 1rem 1.25rem; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg); }
 .cookie-banner p { margin: 0; font-size: .9rem; }
 .cookie-banner a { color: #7de8c8; text-decoration: underline; }
+
+/* Carrossel de artigos (home) */
+.carrossel-section { padding: var(--spacing-xl) 0; background: var(--white); }
+.carrossel { display: flex; align-items: center; gap: .5rem; }
+.carrossel-track { position: relative; flex: 1; min-width: 0; display: flex; gap: var(--spacing-lg); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: .5rem .25rem 1rem; }
+.carrossel-track::-webkit-scrollbar { display: none; }
+.carrossel-track:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.carrossel-item { flex: 0 0 calc((100% - 2 * var(--spacing-lg)) / 3); scroll-snap-align: start; display: flex; }
+.carrossel-item .article-card { width: 100%; }
+.carrossel-btn { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gray-light); background: #fff; color: var(--primary-color); cursor: pointer; box-shadow: var(--shadow-sm); }
+.carrossel-btn:hover:not(:disabled) { background: var(--primary-color); color: #fff; }
+.carrossel-btn:disabled { opacity: .35; cursor: default; }
+.carrossel.sem-paginas .carrossel-btn { display: none; }
+.carrossel-dots { display: flex; justify-content: center; gap: .5rem; margin: var(--spacing-sm) 0 var(--spacing-lg); }
+.carrossel-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--gray-light); cursor: pointer; }
+.carrossel-dots button.ativo { background: var(--primary-color); }
+@media (max-width: 992px) { .carrossel-item { flex-basis: calc((100% - var(--spacing-lg)) / 2); } }
+@media (max-width: 640px) { .carrossel-item { flex-basis: 100%; } .carrossel-btn { display: none; } }
+@media (prefers-reduced-motion: no-preference) { .carrossel-track { scroll-behavior: smooth; } }
+.carrossel-contador { font-size: .9rem; color: var(--gray-color); }

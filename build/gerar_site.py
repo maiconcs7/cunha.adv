@@ -72,10 +72,10 @@ def main():
             f'<li><a href="/cunha.adv/blog/{a["slug"]}.html">{E(a["titulo"])}</a></li>' for a in rel) + '</ul></section>\n            ')
         escrever(p, s.replace('<p class="nota-info">', bloco + '<p class="nota-info">', 1))
     # lista do blog (entre marcadores)
-    cards = "".join(card(a["slug"], a["cat"], a["titulo"], a["resumo"]) for a in ARTIGOS)
-    for slug, cat, t, r, img in LEGADOS:
-        if os.path.exists(f"{ROOT}/blog/{slug}.html"):
-            cards += card(slug, cat, t, r, img)
+    # mais recentes primeiro (novos artigos entram no fim de ARTIGOS)
+    todos = [(a["slug"], a["cat"], a["titulo"], a["resumo"], a.get("img")) for a in reversed(ARTIGOS)]
+    todos += [l for l in LEGADOS if os.path.exists(f"{ROOT}/blog/{l[0]}.html")]
+    cards = "".join('                    <div class="carrossel-item">\n' + card(*t) + '                    </div>\n' for t in todos)
     idx = f"{ROOT}/blog/index.html"
     s = open(idx, encoding="utf-8").read()
     s = re.sub(r"(<!--ARTIGOS-->).*?(<!--/ARTIGOS-->)", lambda m: m.group(1) + "\n" + cards + "                    " + m.group(2), s, flags=re.S)

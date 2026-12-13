@@ -109,6 +109,64 @@ function initCookies() {
     document.body.appendChild(b);
 }
 
+function initCarrossel() {
+    document.querySelectorAll('.carrossel').forEach(c => {
+        const track = c.querySelector('.carrossel-track');
+        if (!track || !track.children.length) return;
+        const itens = track.children;
+        const prev = c.querySelector('.prev'), next = c.querySelector('.next');
+        const dots = c.parentElement.querySelector('.carrossel-dots');
+        let alvos = [0];
+
+        const atual = () => {
+            let melhor = 0, menor = Infinity;
+            alvos.forEach((a, i) => {
+                const d = Math.abs(track.scrollLeft - a);
+                if (d < menor) { menor = d; melhor = i; }
+            });
+            return melhor;
+        };
+        const ir = i => track.scrollTo({ left: alvos[Math.max(0, Math.min(i, alvos.length - 1))], behavior: 'smooth' });
+        const marcar = () => {
+            const i = atual();
+            if (dots) [...dots.children].forEach((d, k) => d.classList.toggle('ativo', k === i));
+            const ct = dots && dots.querySelector('.carrossel-contador');
+            if (ct) ct.textContent = (i + 1) + ' / ' + alvos.length;
+            if (prev) prev.disabled = i <= 0;
+            if (next) next.disabled = i >= alvos.length - 1;
+        };
+        const calcular = () => {
+            const passo = itens.length > 1 ? itens[1].offsetLeft - itens[0].offsetLeft : track.clientWidth;
+            const porPagina = Math.max(1, Math.round(track.clientWidth / passo));
+            const maximo = track.scrollWidth - track.clientWidth;
+            const paginas = Math.ceil(itens.length / porPagina);
+            alvos = Array.from({ length: paginas }, (_, i) => Math.min(i * porPagina * passo, maximo));
+            c.classList.toggle('sem-paginas', paginas <= 1);
+            if (dots) {
+                dots.innerHTML = '';
+                if (paginas > 7) {
+                    const ct = document.createElement('span');
+                    ct.className = 'carrossel-contador';
+                    dots.appendChild(ct);
+                } else if (paginas > 1) alvos.forEach((_, i) => {
+                    const d = document.createElement('button');
+                    d.type = 'button';
+                    d.setAttribute('aria-label', 'Página ' + (i + 1) + ' de ' + paginas);
+                    d.addEventListener('click', () => ir(i));
+                    dots.appendChild(d);
+                });
+            }
+            marcar();
+        };
+
+        prev && prev.addEventListener('click', () => ir(atual() - 1));
+        next && next.addEventListener('click', () => ir(atual() + 1));
+        track.addEventListener('scroll', () => window.requestAnimationFrame(marcar), { passive: true });
+        window.addEventListener('resize', calcular);
+        calcular();
+    });
+}
+
 function initFooter() {
     const yr = document.getElementById('current-year');
     if (yr) yr.textContent = new Date().getFullYear();
@@ -176,4 +234,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initWhatsApp();
     initSmoothScroll();
     initCookies();
+    initCarrossel();
 });
