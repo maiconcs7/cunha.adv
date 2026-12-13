@@ -12,6 +12,10 @@
 function loadComponent(targetId, path) {
     const el = document.getElementById(targetId);
     if (!el) return;
+    if (el.children.length) {
+        document.dispatchEvent(new CustomEvent('componentLoaded', { detail: { id: targetId, path } }));
+        return;
+    }
 
     fetch(path)
         .then(r => {
@@ -167,6 +171,27 @@ function initCarrossel() {
     });
 }
 
+function initFiltro() {
+    const f = document.querySelector('[data-filtro]');
+    if (!f) return;
+    const busca = f.querySelector('input'), sel = f.querySelector('select');
+    const cards = document.querySelectorAll('[data-busca]');
+    const vazio = document.getElementById('sem-resultados');
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const aplicar = () => {
+        const q = norm(busca.value.trim()), a = sel.value;
+        let n = 0;
+        cards.forEach(c => {
+            const ok = (!a || c.dataset.assunto.split(' ').includes(a)) && (!q || norm(c.dataset.busca).includes(q));
+            c.hidden = !ok;
+            if (ok) n++;
+        });
+        if (vazio) vazio.hidden = n > 0;
+    };
+    busca.addEventListener('input', aplicar);
+    sel.addEventListener('change', aplicar);
+}
+
 function initFooter() {
     const yr = document.getElementById('current-year');
     if (yr) yr.textContent = new Date().getFullYear();
@@ -217,8 +242,6 @@ function initSmoothScroll() {
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
     /* Carregar header e footer nos placeholders */
-    loadComponent('header-placeholder', '/cunha.adv/includes/header.html');
-    loadComponent('footer-placeholder', '/cunha.adv/includes/footer.html');
 
     /* Quando o header carregar, inicializar comportamentos */
     document.addEventListener('componentLoaded', e => {
@@ -231,8 +254,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    initWhatsApp();
+    loadComponent('header-placeholder', '/cunha.adv/includes/header.html');
+    loadComponent('footer-placeholder', '/cunha.adv/includes/footer.html');
     initSmoothScroll();
     initCookies();
     initCarrossel();
+    initFiltro();
 });

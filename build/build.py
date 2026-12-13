@@ -197,13 +197,16 @@ NOTA = ("Conteúdo informativo, sem promessa de resultado. Cada caso exige anál
         "e as providências descritas variam conforme os fatos e a lei aplicável.")
 
 def head(title, desc):
+    suf = " — Cunha Soluções Jurídicas"
+    t = title if len(title) + len(suf) > 68 else title + suf
+    d = desc if len(desc) <= 158 else desc[:155].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{html.escape(title)} — Cunha Soluções Jurídicas</title>
-    <meta name="description" content="{html.escape(desc)}">
+    <title>{html.escape(t)}</title>
+    <meta name="description" content="{html.escape(d)}">
     <link rel="shortcut icon" href="/cunha.adv/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="stylesheet" href="/cunha.adv/css/style.css">

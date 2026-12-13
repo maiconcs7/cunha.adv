@@ -55,3 +55,17 @@ details p { margin: .5rem 0 0; }
 @media (max-width: 640px) { .carrossel-item { flex-basis: 100%; } .carrossel-btn { display: none; } }
 @media (prefers-reduced-motion: no-preference) { .carrossel-track { scroll-behavior: smooth; } }
 .carrossel-contador { font-size: .9rem; color: var(--gray-color); }
+
+/* Hub do blog */
+[hidden] { display: none !important; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: var(--spacing-xl); }
+.chip { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--gray-light); border-radius: 20px; background: #fff; color: var(--dark-color); font-size: .85rem; }
+.chip:hover { border-color: var(--primary-color); color: var(--primary-color); }
+.blog-subtitulo { font-size: 1.5rem; margin: var(--spacing-lg) 0 var(--spacing-md); }
+.blog-subtitulo-linha { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-top: var(--spacing-xl); }
+.destaques { margin-bottom: var(--spacing-md); }
+.card-meta { font-size: .8rem; color: var(--gray-color); margin-bottom: .4rem; }
+.busca { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
+.busca input, .busca select { padding: .65rem .9rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font: inherit; background: #fff; }
+.busca input { flex: 1; min-width: 200px; }
+.blog-header h2 { font-size: 2.5rem; color: var(--dark-color); margin-bottom: var(--spacing-sm); }
