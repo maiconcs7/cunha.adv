@@ -20,3 +20,18 @@
 .como-atua-cols p { font-size: .92rem; margin: 0; }
 .nota-info { font-size: .85rem; color: var(--gray-color); margin-top: var(--spacing-lg); }
 @media (max-width: 640px) { .como-atua-cols { grid-template-columns: 1fr; gap: var(--spacing-md); } }
+
+/* Artigos didáticos do blog */
+.em-resumo { background: var(--light-color); border-left: 4px solid var(--primary-color); padding: var(--spacing-md); border-radius: var(--border-radius); margin: var(--spacing-md) 0 var(--spacing-lg); }
+.em-resumo-titulo { font-weight: var(--font-weight-bold); color: var(--primary-dark); margin-bottom: .25rem; }
+.meta-artigo { font-size: .85rem; color: var(--gray-color); }
+.conteudo-area ol { padding-left: var(--spacing-lg); margin-bottom: var(--spacing-lg); }
+.conteudo-area ol li { margin-bottom: .4rem; }
+details { border-bottom: 1px solid var(--gray-light); padding: .6rem 0; }
+summary { cursor: pointer; font-weight: var(--font-weight-bold); color: var(--dark-color); }
+details p { margin: .5rem 0 0; }
+.relacionados { margin-top: var(--spacing-xl); }
+.relacionados ul { list-style: none; padding: 0; }
+.cookie-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 1100; max-width: 640px; margin: 0 auto; display: flex; gap: 1rem; align-items: center; background: var(--dark-color); color: #fff; padding: 1rem 1.25rem; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg); }
+.cookie-banner p { margin: 0; font-size: .9rem; }
+.cookie-banner a { color: #7de8c8; text-decoration: underline; }

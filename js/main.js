@@ -97,6 +97,18 @@ function initHamburger() {
 /* ============================================================
    FOOTER: ano dinâmico
    ============================================================ */
+function initCookies() {
+    try { if (localStorage.getItem('cookies-ok')) return; } catch (e) {}
+    const b = document.createElement('div');
+    b.className = 'cookie-banner';
+    b.innerHTML = '<p>Usamos cookies para melhorar a navegação. Veja a <a href="/cunha.adv/politica-de-privacidade.html">Política de Privacidade</a>.</p><button class="btn btn-primary" type="button">Aceitar</button>';
+    b.querySelector('button').addEventListener('click', () => {
+        try { localStorage.setItem('cookies-ok', '1'); } catch (e) {}
+        b.remove();
+    });
+    document.body.appendChild(b);
+}
+
 function initFooter() {
     const yr = document.getElementById('current-year');
     if (yr) yr.textContent = new Date().getFullYear();
@@ -163,4 +175,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initWhatsApp();
     initSmoothScroll();
+    initCookies();
 });
