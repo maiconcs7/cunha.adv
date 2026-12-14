@@ -181,9 +181,15 @@ function initFiltro() {
     const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const aplicar = () => {
         const q = norm(busca.value.trim()), a = sel.value;
+        // singular/plural: "licitação" também encontra "licitações"
+        const vs = [q];
+        if (q.endsWith('ao')) vs.push(q.slice(0, -2) + 'oes');
+        if (q.endsWith('oes')) vs.push(q.slice(0, -3) + 'ao');
+        if (q.length > 3) vs.push(q.endsWith('s') ? q.slice(0, -1) : q + 's');
         let n = 0;
         cards.forEach(c => {
-            const ok = (!a || c.dataset.assunto.split(' ').includes(a)) && (!q || norm(c.dataset.busca).includes(q));
+            const texto = norm(c.dataset.busca);
+            const ok = (!a || c.dataset.assunto.split(' ').includes(a)) && (!q || vs.some(x => texto.includes(x)));
             c.hidden = !ok;
             if (ok) n++;
         });

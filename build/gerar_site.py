@@ -28,7 +28,7 @@ def escrever(p, c):
 def minutos(a):
     t = " ".join([a.get(k, "") for k in ("resumo", "oque", "exemplo", "judicial", "negociacao")]
                  + a.get("passos", []) + a.get("erros", []) + [q + " " + r for q, r in a.get("faq", [])])
-    return max(1, round(len(t.split()) / 200))
+    return max(1, -(-len(t.split()) // 170))
 
 def data_fmt(iso):
     y, m, d = iso.split("-")
