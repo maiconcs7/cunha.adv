@@ -58,7 +58,8 @@ function initHeader() {
     const path = window.location.pathname;
     document.querySelectorAll('.nav-link[data-page-name]').forEach(link => {
         const page = link.getAttribute('data-page-name');
-        if (page && path.includes(page)) link.classList.add('active');
+        const ativo = page === 'index.html' ? /\/cunha\.adv\/(index\.html)?$/.test(path) : path.includes(page);
+        if (page && ativo) link.classList.add('active');
     });
 }
 

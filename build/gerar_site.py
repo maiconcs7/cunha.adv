@@ -3,6 +3,7 @@
 Uso, na raiz do repositório:  python3 build/gerar_site.py
 Dados: build/build.py (áreas e serviços) e build/artigos.py (artigos, vídeos, e-books)."""
 import os, re, sys, html, glob, datetime
+from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as S
 from artigos import ARTIGOS, LEGADOS
@@ -126,6 +127,37 @@ def pagina(caminho, titulo, desc, intro, lista, filtro=False):
 def trocar(texto, marca, conteudo):
     return re.sub(rf"(<!--{marca}-->).*?(<!--/{marca}-->)", lambda m: m.group(1) + "\n" + conteudo + m.group(2), texto, flags=re.S)
 
+def cards_home():
+    out = ""
+    for fr, cor, img, t, tx, pos in S.HOME_CARDS:
+        out += f'''                    <div class="card card-{cor}">
+                        <a href="/cunha.adv/areas-de-atuacao/index.html#{fr}" class="card-imagem" tabindex="-1" aria-hidden="true"><img src="/cunha.adv/img/{quote(img)}" alt="" class="card-image" loading="lazy" style="object-position: {pos}"></a>
+                        <div class="card-content">
+                            <h3 class="card-title">{E(t)}</h3>
+                            <p class="card-text">{E(tx)}</p>
+                            <a href="/cunha.adv/areas-de-atuacao/index.html#{fr}" class="card-link">Ver áreas <i class="fas fa-arrow-right card-link-icon"></i></a>
+                        </div>
+                    </div>
+'''
+    return out
+
+def atualizar_nav():
+    """Recria o menu do cabeçalho e a coluna 'Navegação' do rodapé a partir de S.NAV."""
+    nav = "".join(f'''                <li class="nav-item">
+                    <a href="/cunha.adv/{arq}" class="nav-link" data-page-name="{chave}">
+                        <span class="link-text">{E(txt)}</span>
+                    </a>
+                </li>
+''' for arq, txt, chave in S.NAV)
+    p = f"{ROOT}/includes/header.html"
+    h = re.sub(r'(<ul class="nav-list" id="nav-list">\n).*?(            </ul>)', lambda m: m.group(1) + nav + m.group(2), open(p, encoding="utf-8").read(), flags=re.S)
+    escrever(p, h)
+    rod = "".join(f'                    <li><a href="/cunha.adv/{arq}" class="footer-link"><i class="fas fa-chevron-right link-icon"></i>{E(txt)}</a></li>\n'
+                  for arq, txt, chave in S.NAV if chave != "areas-de-atuacao")
+    p = f"{ROOT}/includes/footer.html"
+    f = re.sub(r'(Navegação</h3>\s*<ul class="footer-links">\n).*?(                </ul>)', lambda m: m.group(1) + rod + m.group(2), open(p, encoding="utf-8").read(), flags=re.S)
+    escrever(p, f)
+
 def embutir_includes():
     """Coloca header e footer direto no HTML (visíveis a buscadores e sem depender de JavaScript)."""
     inc = {m: open(f"{ROOT}/includes/{n}.html", encoding="utf-8").read() for m, n in (("HEADER", "header"), ("FOOTER", "footer"))}
@@ -154,6 +186,12 @@ def sitemap():
 
 def main():
     S.main()
+    antigo = f"{ROOT}/entregas-e-solucoes.html"
+    if os.path.exists(antigo):
+        os.remove(antigo)
+    atualizar_nav()
+    pagina_inicial = f"{ROOT}/index.html"
+    escrever(pagina_inicial, trocar(open(pagina_inicial, encoding="utf-8").read(), "CARDS", cards_home()))
     todos = itens()
     for a in ARTIGOS:
         escrever(f"{ROOT}/blog/{a['slug']}.html", artigo_html(a))

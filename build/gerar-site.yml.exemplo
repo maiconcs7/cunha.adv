@@ -1,0 +1,25 @@
+# OPCIONAL — gera o site automaticamente no GitHub, sem precisar de Python no seu computador.
+# Para ativar: crie a pasta .github/workflows/ no repositório e salve este arquivo lá como gerar-site.yml
+# Depois, sempre que você editar build/, includes/ ou index.html pelo navegador do GitHub,
+# o site é regenerado e salvo sozinho em cerca de 1 minuto.
+name: Gerar site
+on:
+  push:
+    branches: [main]
+    paths: ["build/**", "includes/**", "index.html", "blog/index.html"]
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 build/gerar_site.py
+      - run: |
+          git config user.name "gerador-do-site"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Site regenerado automaticamente"
+          git push

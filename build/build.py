@@ -192,6 +192,21 @@ ENTREGAS = [
   "Termos de acordo são revisados e explicados ao cliente antes da assinatura."),
 ]
 
+# Menu do site (um único lugar). (arquivo, texto, trecho usado para marcar o link ativo)
+NAV = [("index.html", "Início", "index.html"), ("areas-de-atuacao/index.html", "Áreas de Atuação", "areas-de-atuacao"),
+       ("solucoes.html", "Soluções", "solucoes"), ("ferramentas/index.html", "Ferramentas", "ferramentas"),
+       ("blog/index.html", "Blog", "blog"), ("contato.html", "Contato", "contato")]
+
+# Cards da página inicial: (frente, cor, imagem dentro de /img/, título, texto, foco da imagem)
+# Foco: onde cortar a foto no card (ex.: "center", "center 30%", "left center").
+HOME_CARDS = [
+ ("agronegocio", "primary", "blog_destaques/dinheiro_crescer_financas.jpg", "Agronegócio", "Regularização rural, crédito e contratos agrários, defesa ambiental e tributação rural.", "center"),
+ ("empresarial", "secondary", "blog_destaques/franquia_contrato_negocios.jpg", "Empresarial", "Societário, contratos, cobrança, recuperação judicial, compliance e tributário.", "center"),
+ ("licitacoes", "success", "blog_destaques/franquia_contrato_negocios.jpg", "Licitações e contratos administrativos", "Acompanhamento de editais, recursos, execução contratual e defesa em sanções.", "center"),
+ ("pessoas-fisicas", "info", "blog_destaques/aviso_previo_termino.jpg", "Pessoas físicas", "Previdenciário, trabalhista, consumidor e bancário, família e sucessões.", "center"),
+ ("direito-digital", "warning", "direito digital.jpg", "Direito digital e influenciadores", "Contratos com marcas, imagem e conteúdo, provas digitais e auditoria de documentos digitais.", "center"),
+]
+
 WA = "https://wa.me/5551995249234?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio."
 NOTA = ("Conteúdo informativo, sem promessa de resultado. Cada caso exige análise individual, "
         "e as providências descritas variam conforme os fatos e a lei aplicável.")
@@ -273,12 +288,12 @@ def main():
     write(f"{root}/areas-de-atuacao/index.html", head("Áreas de atuação", "Áreas de atuação do escritório: agronegócio, empresarial, licitações e pessoas físicas.") + g + FOOT)
     # entregas e soluções
     e = '''        <section class="pagina-area"><div class="container">
-            <h1>Entregas e soluções</h1>
+            <h1>Soluções</h1>
             <p class="intro-area">Como organizamos o atendimento, o acompanhamento e a comunicação com o cliente.</p>
 '''
     e += "".join(servico(*s) for s in ENTREGAS)
     e += f'            <p class="nota-info">{NOTA}</p>\n' + contato() + "        </div></section>\n"
-    write(f"{root}/entregas-e-solucoes.html", head("Entregas e soluções", "Como o escritório organiza atendimento, acompanhamento de prazos e comunicação com o cliente.") + e + FOOT)
+    write(f"{root}/solucoes.html", head("Soluções", "Como o escritório organiza atendimento, acompanhamento de prazos e comunicação com o cliente.") + e + FOOT)
     print("Geradas", len(AREAS) + 2, "páginas")
 
 if __name__ == "__main__":

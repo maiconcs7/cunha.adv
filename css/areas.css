@@ -69,3 +69,11 @@ details p { margin: .5rem 0 0; }
 .busca input, .busca select { padding: .65rem .9rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font: inherit; background: #fff; }
 .busca input { flex: 1; min-width: 200px; }
 .blog-header h2 { font-size: 2.5rem; color: var(--dark-color); margin-bottom: var(--spacing-sm); }
+
+/* Imagem de card: sempre 200px, cortada (mesmo sem a classe card-image) */
+.card > img { width: 100%; height: 200px; object-fit: cover; display: block; }
+
+/* Imagem do card clicável */
+.card-imagem { display: block; overflow: hidden; }
+.card > .card-imagem > img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform .4s ease; }
+.card-imagem:hover > img { transform: scale(1.04); }
