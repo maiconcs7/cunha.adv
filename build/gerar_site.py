@@ -141,6 +141,31 @@ def cards_home():
 '''
     return out
 
+def verificacoes_home():
+    v = S.VERIFICACOES
+    itens = "".join(f'''                    <article class="verificacao">
+                        <i class="fas {ic}" aria-hidden="true"></i>
+                        <h3>{E(t)}</h3>
+                        <p>{E(tx)}</p>
+                        <p class="verificacao-entrega"><strong>O que o cliente recebe:</strong> {E(en)}</p>
+                    </article>
+''' for ic, t, tx, en in v["itens"])
+    return f'''        <section class="verificacoes" id="verificacoes">
+            <div class="verificacoes-container">
+                <div class="verificacoes-header">
+                    <h2 class="verificacoes-titulo">{E(v["titulo"])}</h2>
+                    <p class="verificacoes-sub">{E(v["subtitulo"])}</p>
+                </div>
+                <div class="verificacoes-grid">
+{itens}                </div>
+                <div class="verificacoes-rodape">
+                    <p>{E(v["rodape"])}</p>
+                    <p><a href="/cunha.adv/areas-de-atuacao/index.html" class="btn btn-outline">Conheça as áreas de atuação</a></p>
+                </div>
+            </div>
+        </section>
+'''
+
 def atualizar_nav():
     """Recria o menu do cabeçalho e a coluna 'Navegação' do rodapé a partir de S.NAV."""
     nav = "".join(f'''                <li class="nav-item">
@@ -191,7 +216,8 @@ def main():
         os.remove(antigo)
     atualizar_nav()
     pagina_inicial = f"{ROOT}/index.html"
-    escrever(pagina_inicial, trocar(open(pagina_inicial, encoding="utf-8").read(), "CARDS", cards_home()))
+    inicio = trocar(open(pagina_inicial, encoding="utf-8").read(), "CARDS", cards_home())
+    escrever(pagina_inicial, trocar(inicio, "VERIFICACOES", verificacoes_home()))
     todos = itens()
     for a in ARTIGOS:
         escrever(f"{ROOT}/blog/{a['slug']}.html", artigo_html(a))

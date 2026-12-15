@@ -207,6 +207,28 @@ HOME_CARDS = [
  ("direito-digital", "warning", "direito digital.jpg", "Direito digital e influenciadores", "Contratos com marcas, imagem e conteúdo, provas digitais e auditoria de documentos digitais.", "center"),
 ]
 
+# Seção da página inicial: o que o escritório confere. Edite os textos aqui e rode o gerador.
+# Cada item: (ícone Font Awesome, título, descrição, "o que o cliente recebe")
+VERIFICACOES = dict(
+ titulo="Verificação técnica prévia de cada caso",
+ subtitulo="Antes de definir o caminho, o escritório confere os documentos, a legislação aplicável, os riscos e os cenários possíveis, e registra o que foi verificado.",
+ itens=[
+  ("fa-file-alt", "Conferência documental",
+   "Verificação de completude, autenticidade e coerência dos documentos, com apontamento de lacunas e registro de quem conferiu e quando.",
+   "Lista dos documentos conferidos e das pendências."),
+  ("fa-balance-scale", "Adequação legal",
+   "Identificação da legislação aplicável e vigente, dos prazos legais e das obrigações envolvidas, com conferência por área de atuação.",
+   "Indicação das normas e dos prazos relevantes ao caso."),
+  ("fa-chart-line", "Riscos e probabilidade de êxito",
+   "Ponderação dos riscos pela responsabilidade jurídica inerente a cada atividade da empresa (passivos trabalhistas, exposição tributária, indenizações contratuais), conferida à jurisprudência atual, com estimativa técnica de êxito e sem garantia de resultado.",
+   "Matriz de riscos por atividade e prognóstico fundamentado."),
+  ("fa-sitemap", "Mapeamento de cenários",
+   "Comparação dos cenários possíveis (conservador, provável e favorável) e dos caminhos de negociação e de via judicial, para apoiar a decisão do cliente.",
+   "Quadro comparativo dos caminhos e de seus efeitos."),
+ ],
+ rodape="O alcance de cada verificação varia conforme a natureza do caso.",
+)
+
 WA = "https://wa.me/5551995249234?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio."
 NOTA = ("Conteúdo informativo, sem promessa de resultado. Cada caso exige análise individual, "
         "e as providências descritas variam conforme os fatos e a lei aplicável.")
