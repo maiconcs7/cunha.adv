@@ -195,7 +195,8 @@ ENTREGAS = [
 # Menu do site (um único lugar). (arquivo, texto, trecho usado para marcar o link ativo)
 NAV = [("index.html", "Início", "index.html"), ("areas-de-atuacao/index.html", "Áreas de Atuação", "areas-de-atuacao"),
        ("solucoes.html", "Soluções", "solucoes"), ("ferramentas/index.html", "Ferramentas", "ferramentas"),
-       ("blog/index.html", "Blog", "blog"), ("contato.html", "Contato", "contato")]
+       ("blog/index.html", "Blog", "blog"), ("contato.html", "Contato", "contato"),
+       ("trabalhe-conosco.html", "Trabalhe conosco", "trabalhe", "rodape")]
 
 # Cards da página inicial: (frente, cor, imagem dentro de /img/, título, texto, foco da imagem)
 # Foco: onde cortar a foto no card (ex.: "center", "center 30%", "left center").
@@ -207,26 +208,37 @@ HOME_CARDS = [
  ("direito-digital", "warning", "direito digital.jpg", "Direito digital e influenciadores", "Contratos com marcas, imagem e conteúdo, provas digitais e auditoria de documentos digitais.", "center"),
 ]
 
-# Seção da página inicial: o que o escritório confere. Edite os textos aqui e rode o gerador.
-# Cada item: (ícone Font Awesome, título, descrição, "o que o cliente recebe")
-VERIFICACOES = dict(
- titulo="Verificação técnica prévia de cada caso",
- subtitulo="Antes de definir o caminho, o escritório confere os documentos, a legislação aplicável, os riscos e os cenários possíveis, e registra o que foi verificado.",
- itens=[
-  ("fa-file-alt", "Conferência documental",
-   "Verificação de completude, autenticidade e coerência dos documentos, com apontamento de lacunas e registro de quem conferiu e quando.",
-   "Lista dos documentos conferidos e das pendências."),
-  ("fa-balance-scale", "Adequação legal",
-   "Identificação da legislação aplicável e vigente, dos prazos legais e das obrigações envolvidas, com conferência por área de atuação.",
-   "Indicação das normas e dos prazos relevantes ao caso."),
-  ("fa-chart-line", "Riscos e probabilidade de êxito",
-   "Ponderação dos riscos pela responsabilidade jurídica inerente a cada atividade da empresa (passivos trabalhistas, exposição tributária, indenizações contratuais), conferida à jurisprudência atual, com estimativa técnica de êxito e sem garantia de resultado.",
-   "Matriz de riscos por atividade e prognóstico fundamentado."),
-  ("fa-sitemap", "Mapeamento de cenários",
-   "Comparação dos cenários possíveis (conservador, provável e favorável) e dos caminhos de negociação e de via judicial, para apoiar a decisão do cliente.",
-   "Quadro comparativo dos caminhos e de seus efeitos."),
+# Seção "Quem somos / valores" da página inicial. Os textos e as citações são do escritório.
+# Cada citação: (ícone Font Awesome, título, texto, autor, obra). Confira as citações com as edições indicadas.
+SOBRE = dict(
+ titulo="O escudo do cidadão diante do Estado.",
+ subtitulo="O elo entre as intenções humanas e o justo.",
+ intro="Desde os fundamentos clássicos do Direito, a advocacia existe para equilibrar relações desiguais e garantir que a voz do indivíduo seja ouvida com paridade e respeito. Nossa atuação honra esse princípio na prática: somos a linha de frente técnica e ética que protege os seus direitos diante das instituições. Mais do que atuar no conflito, entendemos que advogar é ouvir, organizar caminhos e construir soluções seguras — seja pela negociação, seja pela via judicial.",
+ citacoes=[
+  ("fa-feather-alt", "Sobre o advogado como escudo contra o arbítrio",
+   "Ora, quando quer e onde quer que se cometa um atentado contra a ordem legal, o papel do advogado consiste em acudir ao direito ameaçado, ou ferido, e restaurá-lo, mediante a invocação das leis. [...] O advogado pouco vale nos tempos calmos; o seu grande papel é quando precisa arrostar o poder dos déspotas, apresentando perante os tribunais o caráter supremo dos povos livres.",
+   "BARBOSA, Rui.", "O dever do advogado. Carta a Evaristo de Morais (out. 1911)."),
+  ("fa-feather-alt", "Advogado como elo entre as intenções humanas e a Justiça",
+   "Os advogados são as antenas sensíveis da justiça. São eles que recolhem da vida viva as dores, as paixões, os interesses, os conflitos humanos e os traduzem na linguagem fria e técnica do direito, preparando a matéria humana sobre a qual o juiz deverá depois imprimir o selo da lei.",
+   "CALAMANDREI, Piero.", "Eles, os juízes, vistos por nós, os advogados. Tradução de Eduardo Brandão. São Paulo: Martins Fontes, 2000."),
+  ("fa-feather-alt", "O intérprete do justo, acima da lei fria",
+   "A força íntima do advogado não reside no conhecimento das leis — que todos devem conhecer —, mas na sua aptidão para sentir a justiça, discernir o reto do torto, interpretar as intenções humanas e dar forma jurídica ao anseio de equidade que brota da consciência.",
+   "OSSORIO, Ángel.", "A alma da toga. Tradução de Rui Barbosa. São Paulo: Edipro, 2018."),
+  ("fa-feather-alt", "Resistência diante da onipotência do Estado",
+   "A advocacia não é profissão de covardes. O advogado é, por definição, o defensor intransigente da pessoa humana contra o arbítrio dos poderosos e a onipotência do Estado, fazendo da palavra e da lei o único escudo dos que nada mais têm a quem recorrer.",
+   "SOBRAL PINTO, Heráclito Fontoura.", "Lições de liberdade. Belo Horizonte: Comunicação/UFMG, 1977."),
  ],
- rodape="O alcance de cada verificação varia conforme a natureza do caso.",
+ final=dict(texto="Teu dever é lutar pelo Direito; mas no dia em que encontrares em conflito o Direito e a Justiça, luta pela Justiça.",
+            autor="COUTURE, Eduardo Juan.", obra="Os mandamentos do advogado."),
+ botao="Conheça as áreas de atuação",
+)
+
+# Página "Trabalhe conosco". Para usar um formulário, cole abaixo o link do Google Forms (o mesmo
+# formato do formulário de contato: .../viewform?embedded=true). Vazio = mostra o envio por e-mail.
+TRABALHE = dict(
+ formulario="",
+ email="maicon.adv.cunha@gmail.com",
+ sem_formulario="Envie o currículo e uma breve apresentação para o e-mail abaixo.",
 )
 
 WA = "https://wa.me/5551995249234?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio."

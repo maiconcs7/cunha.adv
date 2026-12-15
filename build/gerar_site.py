@@ -141,44 +141,91 @@ def cards_home():
 '''
     return out
 
-def verificacoes_home():
-    v = S.VERIFICACOES
-    itens = "".join(f'''                    <article class="verificacao">
-                        <i class="fas {ic}" aria-hidden="true"></i>
+def quem_somos_home():
+    q = S.SOBRE
+    icone = '<span class="cit-icone"><i class="fas fa-feather-alt" aria-hidden="true"></i></span>'
+    cartoes = "".join(f'''                    <article class="cit-card">
+                        {icone}
                         <h3>{E(t)}</h3>
-                        <p>{E(tx)}</p>
-                        <p class="verificacao-entrega"><strong>O que o cliente recebe:</strong> {E(en)}</p>
+                        <blockquote><p>“{E(tx)}”</p></blockquote>
+                        <p class="cit-fonte"><strong>{E(au)}</strong> {E(ob)}</p>
                     </article>
-''' for ic, t, tx, en in v["itens"])
-    return f'''        <section class="verificacoes" id="verificacoes">
-            <div class="verificacoes-container">
-                <div class="verificacoes-header">
-                    <h2 class="verificacoes-titulo">{E(v["titulo"])}</h2>
-                    <p class="verificacoes-sub">{E(v["subtitulo"])}</p>
+''' for _ic, t, tx, au, ob in q["citacoes"])
+    f = q["final"]
+    return f'''        <section class="citacoes-escuras" id="quem-somos">
+            <div class="cit-container">
+                <header class="cit-topo">
+                    <h2>{E(q["titulo"])} <span class="cit-sub">{E(q["subtitulo"])}</span></h2>
+                    <p>{E(q["intro"])}</p>
+                </header>
+                <div class="cit-grid">
+{cartoes}                    <article class="cit-card cit-card-final">
+                        {icone}
+                        <blockquote><p>“{E(f["texto"])}”</p></blockquote>
+                        <p class="cit-fonte"><strong>{E(f["autor"])}</strong> {E(f["obra"])}</p>
+                    </article>
                 </div>
-                <div class="verificacoes-grid">
-{itens}                </div>
-                <div class="verificacoes-rodape">
-                    <p>{E(v["rodape"])}</p>
-                    <p><a href="/cunha.adv/areas-de-atuacao/index.html" class="btn btn-outline">Conheça as áreas de atuação</a></p>
-                </div>
+                <p class="cit-rodape"><a href="/cunha.adv/areas-de-atuacao/index.html" class="btn btn-outline">{E(q["botao"])}</a></p>
             </div>
         </section>
 '''
 
+def trabalhe_conosco_html():
+    t = S.TRABALHE
+    if t["formulario"]:
+        corpo = (f'<iframe src="{E(t["formulario"])}" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0" '
+                 'loading="lazy" title="Formulário Trabalhe conosco">Carregando…</iframe>')
+    else:
+        corpo = (f'<p>{E(t["sem_formulario"])}</p><p><a class="btn btn-primary" href="mailto:{t["email"]}?subject=Trabalhe%20conosco">'
+                 '<i class="fas fa-envelope"></i> Enviar currículo por e-mail</a></p>')
+    wa = "https://wa.me/5551995249234?text=Ol%C3%A1!%20Tenho%20interesse%20em%20trabalhar%20com%20o%20escrit%C3%B3rio."
+    pagina_html = f'''        <section class="banner-section">
+            <div class="banner-container">
+                <div class="banner-content">
+                    <h1 class="banner-title">Trabalhe conosco</h1>
+                    <p class="banner-subtitle">Interessados em integrar a equipe podem enviar o currículo para o nosso banco de talentos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container form-largura">
+                <div class="form-card">
+                    <div class="form-card-topo">
+                        <h2>Envie seu currículo</h2>
+                        <p>Os dados são usados apenas para processos seletivos.</p>
+                    </div>
+                    <div class="form-card-corpo">
+                        {corpo}
+                        <p class="nota-info">Tratamos os dados conforme a <a href="/cunha.adv/politica-de-privacidade.html">Política de Privacidade</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-container">
+                <h2 class="cta-title">Prefere conversar antes?</h2>
+                <p class="cta-text">O escritório atende de segunda a sexta, das 9h às 18h.</p>
+                <a href="{wa}" class="cta-button" target="_blank" rel="noopener"><i class="fab fa-whatsapp cta-button-icon"></i> Fale com o escritório</a>
+            </div>
+        </section>
+'''
+    return S.head("Trabalhe conosco", "Envie seu currículo para o banco de talentos da Cunha Soluções Jurídicas.") + pagina_html + S.FOOT
+
 def atualizar_nav():
-    """Recria o menu do cabeçalho e a coluna 'Navegação' do rodapé a partir de S.NAV."""
+    itens = [(tuple(n) + ("ambos",))[:4] for n in S.NAV]
     nav = "".join(f'''                <li class="nav-item">
                     <a href="/cunha.adv/{arq}" class="nav-link" data-page-name="{chave}">
                         <span class="link-text">{E(txt)}</span>
                     </a>
                 </li>
-''' for arq, txt, chave in S.NAV)
+''' for arq, txt, chave, onde in itens if onde in ("ambos", "cabecalho"))
     p = f"{ROOT}/includes/header.html"
     h = re.sub(r'(<ul class="nav-list" id="nav-list">\n).*?(            </ul>)', lambda m: m.group(1) + nav + m.group(2), open(p, encoding="utf-8").read(), flags=re.S)
     escrever(p, h)
     rod = "".join(f'                    <li><a href="/cunha.adv/{arq}" class="footer-link"><i class="fas fa-chevron-right link-icon"></i>{E(txt)}</a></li>\n'
-                  for arq, txt, chave in S.NAV if chave != "areas-de-atuacao")
+                  for arq, txt, chave, onde in itens if onde in ("ambos", "rodape") and chave != "areas-de-atuacao")
     p = f"{ROOT}/includes/footer.html"
     f = re.sub(r'(Navegação</h3>\s*<ul class="footer-links">\n).*?(                </ul>)', lambda m: m.group(1) + rod + m.group(2), open(p, encoding="utf-8").read(), flags=re.S)
     escrever(p, f)
@@ -215,9 +262,10 @@ def main():
     if os.path.exists(antigo):
         os.remove(antigo)
     atualizar_nav()
+    escrever(f"{ROOT}/trabalhe-conosco.html", trabalhe_conosco_html())
     pagina_inicial = f"{ROOT}/index.html"
     inicio = trocar(open(pagina_inicial, encoding="utf-8").read(), "CARDS", cards_home())
-    escrever(pagina_inicial, trocar(inicio, "VERIFICACOES", verificacoes_home()))
+    escrever(pagina_inicial, trocar(inicio, "QUEMSOMOS", quem_somos_home()))
     todos = itens()
     for a in ARTIGOS:
         escrever(f"{ROOT}/blog/{a['slug']}.html", artigo_html(a))
