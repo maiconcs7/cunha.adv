@@ -1,0 +1,238 @@
+/*
+ * CUNHA SOLUÇÕES JURÍDICAS — Ferramentas
+ * Carregado ALÉM do style.css nas páginas de ferramentas.
+ * NÃO redeclara :root nem altera as cores globais.
+ */
+
+.tools-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.page-title {
+    text-align: center;
+    color: var(--dark-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.page-description {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-xl);
+    color: var(--gray-color);
+    font-size: var(--font-size-lg);
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.tool-card {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--gray-light);
+}
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-light);
+}
+
+.tool-icon {
+    font-size: 2.25rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.tool-title {
+    font-size: 1.2rem;
+    color: var(--dark-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.tool-description {
+    font-size: 0.9rem;
+    color: var(--gray-color);
+    margin-bottom: var(--spacing-lg);
+    flex-grow: 1;
+    line-height: 1.6;
+}
+
+.tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-sm);
+    transition: var(--transition-base);
+    margin-top: auto;
+    width: fit-content;
+}
+.tool-link:hover { background: var(--primary-dark); color: white; }
+
+.tool-link--disabled {
+    background: var(--gray-light);
+    color: var(--gray-color);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.legal-disclaimer {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+    text-align: center;
+    border: 1px solid var(--gray-light);
+}
+
+.legal-disclaimer h2 {
+    color: var(--dark-color);
+    font-size: 1.35rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.legal-disclaimer p {
+    color: var(--gray-color);
+    max-width: 700px;
+    margin: 0 auto var(--spacing-sm);
+    font-size: 0.9rem;
+}
+
+/* Calculadoras */
+.calculator-container {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+    max-width: 860px;
+    margin: var(--spacing-xl) auto;
+}
+
+.calculator-container h1 {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    color: var(--dark-color);
+}
+
+.form-section-rd {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.form-grid-rd {
+    display: grid;
+    gap: var(--spacing-lg);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.form-group-rd label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-sm);
+    color: var(--dark-color);
+}
+
+.form-group-rd input,
+.form-group-rd select {
+    width: 100%;
+    padding: 0.75rem var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    transition: border-color 0.2s;
+    background: white;
+}
+
+.form-group-rd input:focus,
+.form-group-rd select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(42,131,107,0.12);
+}
+
+.form-actions-rd {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.button-primary-rd {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--border-radius);
+    border: none;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    flex: 1;
+    transition: var(--transition-base);
+}
+.button-primary-rd:hover { background: var(--primary-dark); }
+
+.button-secondary-rd {
+    background: var(--light-color);
+    color: var(--dark-color);
+    border: 1px solid var(--border-color);
+    padding: 0.875rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    flex: 1;
+    transition: var(--transition-base);
+}
+.button-secondary-rd:hover { background: var(--gray-light); }
+
+.resultado-rescisao-rd {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--light-color);
+    border-radius: var(--border-radius-lg);
+    border-left: 4px solid var(--primary-color);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 0.92rem;
+}
+
+.result-value {
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-dark);
+}
+
+.aviso-resultado-rd {
+    color: var(--gray-color);
+    font-style: italic;
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+    .calculator-container { padding: var(--spacing-lg); }
+    .form-grid-rd         { grid-template-columns: 1fr; }
+    .form-actions-rd      { flex-direction: column; }
+}

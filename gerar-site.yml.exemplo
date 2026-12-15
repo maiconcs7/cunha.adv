@@ -1,0 +1,44 @@
+# PUBLICAÇÃO AUTOMÁTICA (opcional)
+# Faz o GitHub gerar e publicar o site sozinho a cada edição, sem Python no seu computador.
+#
+# COMO ATIVAR (uma vez só, tudo pelo navegador):
+#  1. No repositório: Add file > Create new file. No nome, digite  .github/workflows/publicar.yml
+#     e cole o conteúdo deste arquivo (sem estas linhas de comentário, se preferir).
+#  2. Settings > Pages > "Build and deployment" > Source: escolha  GitHub Actions.
+#  3. Pronto. A partir daí: edite um arquivo (ex.: build/artigos.py) > Commit changes > aba Actions
+#     mostra o andamento. Em 1 a 2 minutos o site está atualizado.
+#
+# Se algo der errado, o site anterior continua no ar e a execução aparece com um X vermelho na aba Actions.
+name: Gerar e publicar o site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar páginas
+        run: python3 build/gerar_site.py
+      - name: Tirar da publicação o que não é do site
+        run: rm -rf build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
