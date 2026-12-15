@@ -78,33 +78,20 @@ details p { margin: .5rem 0 0; }
 .card > .card-imagem > img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform .4s ease; }
 .card-imagem:hover > img { transform: scale(1.04); }
 
-/* Quem somos: valores e citações (home) */
-.inspiracao { padding: var(--spacing-xl) 0; background: var(--light-color); }
-.inspiracao-container { max-width: 1100px; margin: 0 auto; padding: 0 var(--spacing-lg); }
-.inspiracao-topo { max-width: 820px; margin: 0 auto var(--spacing-xl); text-align: center; }
-.inspiracao-topo h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: var(--spacing-md); }
-.inspiracao-sub { display: block; color: var(--primary-color); }
-.inspiracao-topo p { font-size: var(--font-size-lg); color: var(--gray-dark); margin: 0; }
-.citacoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-lg); }
-.citacao { display: flex; flex-direction: column; background: #fff; border-top: 3px solid var(--primary-color); border-radius: var(--border-radius-lg); box-shadow: var(--shadow-sm); padding: var(--spacing-lg); }
-.citacao-icone { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin-bottom: var(--spacing-sm); border-radius: 50%; background: rgba(42,131,107,.1); color: var(--primary-color); font-size: 1.15rem; }
-.citacao h3 { font-size: 1.1rem; margin-bottom: var(--spacing-sm); }
-.citacao blockquote, .citacao-final blockquote { margin: 0; padding: 0; border: 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
-.citacao blockquote { margin-bottom: var(--spacing-md); font-size: 1.02rem; line-height: 1.7; color: var(--gray-dark); }
-.citacao blockquote p, .citacao-final blockquote p { margin: 0; }
-.citacao-fonte { margin: auto 0 0; padding-top: var(--spacing-sm); border-top: 1px solid var(--gray-light); font-size: .82rem; line-height: 1.5; color: var(--gray-color); }
-.citacao-fonte strong { color: var(--dark-color); }
-.citacao-final { max-width: 760px; margin: var(--spacing-xl) auto 0; padding-top: var(--spacing-lg); border-top: 2px solid var(--primary-color); text-align: center; }
-.citacao-final blockquote { margin-bottom: var(--spacing-sm); font-size: 1.35rem; line-height: 1.6; color: var(--dark-color); }
-.citacao-final figcaption { font-size: .85rem; color: var(--gray-color); }
-.citacao-final figcaption strong { color: var(--dark-color); }
-.inspiracao-rodape { text-align: center; margin: var(--spacing-xl) 0 0; }
-@media (max-width: 768px) { .citacoes { grid-template-columns: 1fr; } .inspiracao-container { padding: 0 var(--spacing-md); } }
-
-/* Cartão de formulário (Trabalhe conosco) */
-.form-largura { max-width: 820px; }
-.form-card { background: #fff; border-radius: var(--border-radius-lg); box-shadow: var(--shadow); overflow: hidden; }
-.form-card-topo { background: var(--primary-color); padding: var(--spacing-lg) var(--spacing-xl); color: #fff; text-align: center; }
-.form-card-topo h2 { color: #fff; margin-bottom: .25rem; }
-.form-card-topo p { color: rgba(255,255,255,.88); margin: 0; font-size: .95rem; }
-.form-card-corpo { padding: var(--spacing-lg); }
+/* O que o escritório confere (home) */
+.verificacoes { background: var(--dark-color); color: #fff; padding: var(--spacing-xl) 0; }
+.verificacoes-container { max-width: 1280px; margin: 0 auto; padding: 0 var(--spacing-lg); }
+.verificacoes-header { max-width: 760px; margin: 0 auto var(--spacing-xl); text-align: center; }
+.verificacoes-titulo { color: #fff; margin-bottom: var(--spacing-sm); }
+.verificacoes-sub { color: rgba(255,255,255,.8); font-size: var(--font-size-lg); margin: 0; }
+.verificacoes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-lg); }
+.verificacao { display: flex; flex-direction: column; background: rgba(255,255,255,.06); border-top: 3px solid var(--primary-light); border-radius: 0 0 var(--border-radius) var(--border-radius); padding: var(--spacing-lg); }
+.verificacao > i { font-size: 1.6rem; color: #7de8c8; margin-bottom: var(--spacing-sm); }
+.verificacao h3 { color: #fff; font-size: 1.1rem; }
+.verificacao p { color: rgba(255,255,255,.82); font-size: .92rem; }
+.verificacao-entrega { margin: auto 0 0; padding-top: var(--spacing-sm); border-top: 1px solid rgba(255,255,255,.18); color: #fff !important; font-size: .85rem !important; }
+.verificacoes-rodape { text-align: center; margin-top: var(--spacing-xl); color: rgba(255,255,255,.78); }
+.verificacoes .btn-outline { color: #fff; border-color: rgba(255,255,255,.6); }
+.verificacoes .btn-outline:hover { background: #fff; color: var(--dark-color); }
+@media (max-width: 1024px) { .verificacoes-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 576px) { .verificacoes-grid { grid-template-columns: 1fr; } .verificacoes-container { padding: 0 var(--spacing-md); } }
