@@ -1,0 +1,16 @@
+/* CUNHA SOLUÇÕES JURÍDICAS — Artigos completos (sumário, tabelas, destaques, fontes) */
+.toc { background: var(--light-color); border: 1px solid var(--gray-light); border-radius: var(--border-radius-lg); padding: var(--spacing-md) var(--spacing-lg); margin: 0 0 var(--spacing-lg); }
+.toc-titulo { font-weight: var(--font-weight-bold); color: var(--dark-color); margin-bottom: .4rem; }
+.toc ol { margin: 0; padding-left: 1.25rem; }
+.toc li { margin-bottom: .25rem; }
+.conteudo-area h2[id] { scroll-margin-top: calc(var(--header-height) + 1rem); }
+.tabela-wrap { overflow-x: auto; margin: var(--spacing-md) 0 var(--spacing-lg); }
+.tabela-wrap table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .92rem; }
+.tabela-wrap th { background: var(--dark-color); color: #fff; text-align: left; padding: .6rem .75rem; }
+.tabela-wrap td { padding: .6rem .75rem; border-bottom: 1px solid var(--gray-light); vertical-align: top; }
+.tabela-wrap tbody tr:nth-child(even) td { background: var(--light-color); }
+.destaque-info { border-left: 4px solid var(--primary-color); background: rgba(42,131,107,.08); padding: var(--spacing-md); border-radius: 0 var(--border-radius) var(--border-radius) 0; margin: var(--spacing-md) 0 var(--spacing-lg); }
+.destaque-info strong { color: var(--primary-dark); }
+.destaque-info p { margin: .25rem 0 0; }
+.fontes { font-size: .9rem; color: var(--gray-color); }
+.fontes a { text-decoration: underline; }

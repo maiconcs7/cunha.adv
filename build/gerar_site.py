@@ -25,9 +25,23 @@ def escrever(p, c):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(c)
 
+def _texto_secoes(secoes):
+    out = []
+    for t, blocos in secoes:
+        out.append(t)
+        for b in blocos:
+            if b[0] in ("p", "h3"): out.append(b[1])
+            elif b[0] in ("ul", "ol"): out += b[1]
+            elif b[0] == "destaque": out += [b[1], b[2]]
+            elif b[0] == "tabela":
+                out += b[1]
+                for linha in b[2]: out += linha
+    return out
+
 def minutos(a):
     t = " ".join([a.get(k, "") for k in ("resumo", "oque", "exemplo", "judicial", "negociacao")]
-                 + a.get("passos", []) + a.get("erros", []) + [q + " " + r for q, r in a.get("faq", [])])
+                 + a.get("passos", []) + a.get("erros", []) + [q + " " + r for q, r in a.get("faq", [])]
+                 + _texto_secoes(a.get("secoes", [])))
     return max(1, -(-len(t.split()) // 170))
 
 def data_fmt(iso):
@@ -39,7 +53,7 @@ def itens():
              for a in reversed(ARTIGOS)]
     todos.sort(key=lambda x: x["data"], reverse=True)
     for slug, cat, t, r, img in LEGADOS:
-        if os.path.exists(f"{ROOT}/blog/{slug}.html"):
+        if slug not in {a["slug"] for a in ARTIGOS} and os.path.exists(f"{ROOT}/blog/{slug}.html"):
             todos.append(dict(slug=slug, cat=cat, titulo=t, resumo=r, img=img, tipo="artigo", data=None, min=None,
                               area=AREA_LEGADO.get(slug), tags=[]))
     return todos
@@ -71,7 +85,19 @@ def lista_ul(x, tag="ul"):
     return f"<{tag}>" + "".join(f"<li>{E(s)}</li>" for s in x) + f"</{tag}>"
 
 def com_blogcss(topo):
-    return topo.replace('href="/cunha.adv/css/style.css">', 'href="/cunha.adv/css/style.css">\n    <link rel="stylesheet" href="/cunha.adv/css/blog.css">', 1)
+    return topo.replace('href="/cunha.adv/css/style.css">', 'href="/cunha.adv/css/style.css">\n    <link rel="stylesheet" href="/cunha.adv/css/blog.css">\n    <link rel="stylesheet" href="/cunha.adv/css/artigos.css">', 1)
+
+def bloco(b):
+    t = b[0]
+    if t == "p": return f"<p>{E(b[1])}</p>"
+    if t == "h3": return f"<h3>{E(b[1])}</h3>"
+    if t in ("ul", "ol"): return lista_ul(b[1], t)
+    if t == "destaque": return f'<aside class="destaque-info"><strong>{E(b[1])}</strong><p>{E(b[2])}</p></aside>'
+    if t == "tabela":
+        cab = "".join(f"<th>{E(c)}</th>" for c in b[1])
+        linhas = "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in l) + "</tr>" for l in b[2])
+        return f'<div class="tabela-wrap"><table><thead><tr>{cab}</tr></thead><tbody>{linhas}</tbody></table></div>'
+    raise ValueError(f"bloco desconhecido: {t}")
 
 def artigo_html(a):
     p = []
@@ -80,9 +106,15 @@ def artigo_html(a):
                  f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>')
     if a.get("arquivo"):
         p.append(f'<p><a class="btn btn-primary" href="{E(a["arquivo"])}" download><i class="fas fa-download"></i> Baixar material</a></p>')
-    if a.get("oque"): p.append(f'<h2>O que é</h2><p>{E(a["oque"])}</p>')
-    if a.get("passos"): p.append(f'<h2>Como funciona na prática</h2>{lista_ul(a["passos"], "ol")}')
-    if a.get("exemplo"): p.append(f'<h2>Um exemplo simples</h2><p>{E(a["exemplo"])}</p>')
+    if a.get("secoes"):
+        p.append('<nav class="toc" aria-label="Neste artigo"><p class="toc-titulo">Neste artigo</p><ol>' + "".join(
+            f'<li><a href="#s{i}">{E(t)}</a></li>' for i, (t, _) in enumerate(a["secoes"], 1)) + "</ol></nav>")
+        for i, (t, bl) in enumerate(a["secoes"], 1):
+            p.append(f'<h2 id="s{i}">{E(t)}</h2>' + "".join(bloco(b) for b in bl))
+    else:
+        if a.get("oque"): p.append(f'<h2>O que é</h2><p>{E(a["oque"])}</p>')
+        if a.get("passos"): p.append(f'<h2>Como funciona na prática</h2>{lista_ul(a["passos"], "ol")}')
+        if a.get("exemplo"): p.append(f'<h2>Um exemplo simples</h2><p>{E(a["exemplo"])}</p>')
     if a.get("judicial"):
         p.append(f'<h2>Como o advogado atua</h2><div class="como-atua"><div class="como-atua-cols">'
                  f'<div><h4>Na via judicial</h4><p>{E(a["judicial"])}</p></div>'
@@ -90,19 +122,22 @@ def artigo_html(a):
     if a.get("erros"): p.append(f'<h2>Erros comuns</h2>{lista_ul(a["erros"])}')
     if a.get("faq"):
         p.append("<h2>Perguntas frequentes</h2>" + "".join(f"<details><summary>{E(q)}</summary><p>{E(r)}</p></details>" for q, r in a["faq"]))
+    if a.get("fontes"):
+        p.append('<h2>Fontes consultadas</h2><ul class="fontes">' + "".join(
+            f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in a["fontes"]) + "</ul>")
     ass = [a["area"]] + a.get("tags", [])
     links = ", ".join(f'<a href="/cunha.adv/blog/assunto/{k}.html">{E(ASSUNTOS[k])}</a>' for k in ass)
     corpo = f'''        <section class="pagina-area"><div class="container">
             <p class="voltar"><a href="/cunha.adv/blog/index.html">&larr; Blog</a></p>
             <span class="category-tag">{E(a["cat"])}</span>
             <h1>{E(a["titulo"])}</h1>
-            <p class="meta-artigo">Atualizado em {ATUALIZADO} · {minutos(a)} min de leitura</p>
+            <p class="meta-artigo">Atualizado em {a.get("atualizado", ATUALIZADO)} · {minutos(a)} min de leitura</p>
             <div class="em-resumo"><p class="em-resumo-titulo">Em resumo</p><p>{E(a["resumo"])}</p></div>
             <div class="conteudo-area">
                 {"".join(p)}
                 <p>Assuntos: {links}. <a href="/cunha.adv/areas-de-atuacao/{a["area"]}.html">Conheça a atuação do escritório</a>.</p>
             </div>
-            <p class="nota-info">{S.NOTA} Informações conferidas em {ATUALIZADO}; a legislação pode mudar.</p>
+            <p class="nota-info">{S.NOTA} Informações conferidas em {a.get("atualizado", ATUALIZADO)}; a legislação pode mudar.</p>
 {S.contato()}        </div></section>
 '''
     return com_blogcss(S.head(a["titulo"], a["resumo"])) + corpo + S.FOOT
