@@ -21,6 +21,20 @@ AREA_LEGADO = {"como-funciona-o-aviso-previo": "trabalhista", "direitos-na-demis
     "saque-do-fgts-e-multa-rescisoria": "trabalhista", "restituicao-do-inss-para-contribuicoes-acima-do-teto": "previdenciario",
     "isencao-imposto-de-renda-molestias-graves": "tributario", "emissao-de-lca-e-lci-para-captacao-de-credito-empresarial": "credito-e-contratos-agrarios"}
 
+# Política de fontes: só documentos oficiais do governo e portais de notícias públicos.
+DOMINIOS_PERMITIDOS = (".gov.br", ".leg.br", ".jus.br", ".mp.br", "ebc.com.br", "ufmg.br", "camara.leg.br", "senado.leg.br",
+                       "exame.com", "g1.globo.com", "folha.uol.com.br", "estadao.com.br", "valor.globo.com", "em.com.br")
+
+def checar_fontes():
+    erros = []
+    for a in ARTIGOS:
+        for titulo, url in a.get("fontes", []):
+            host = re.sub(r"^https?://", "", url).split("/")[0].lower()
+            if not any(host == d.lstrip(".") or host.endswith(d if d.startswith(".") else "." + d) for d in DOMINIOS_PERMITIDOS):
+                erros.append(f"{a['slug']}: fonte não permitida ({host})")
+    if erros:
+        raise SystemExit("Política de fontes violada:\n  " + "\n  ".join(erros))
+
 def escrever(p, c):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(c)
@@ -292,6 +306,7 @@ def sitemap():
     return len(urls)
 
 def main():
+    checar_fontes()
     S.main()
     antigo = f"{ROOT}/entregas-e-solucoes.html"
     if os.path.exists(antigo):
